@@ -1,0 +1,444 @@
+{
+ "top_k": 16,
+ "n_computed": 78,
+ "n_folds": 15,
+ "per_fold": {
+  "ansible/ansible": [
+   "code_raises_std",
+   "code_raises_mean",
+   "code_raises_max",
+   "code_imports_max",
+   "pub_len_words",
+   "pub_n_urls",
+   "code_imports_std",
+   "code_query_terms",
+   "pub_len_chars",
+   "code_test_share",
+   "pub_has_stack_trace",
+   "pub_n_code_lines",
+   "code_imports_mean",
+   "code_score_mean",
+   "code_score_top_share",
+   "pub_len_lines"
+  ],
+  "astropy/astropy": [
+   "code_raises_std",
+   "code_raises_max",
+   "code_raises_mean",
+   "code_imports_max",
+   "pub_has_stack_trace",
+   "code_imports_std",
+   "code_query_terms",
+   "pub_len_words",
+   "pub_n_urls",
+   "pub_len_chars",
+   "code_imports_mean",
+   "code_lines_mean",
+   "code_selected_bytes",
+   "code_chars_mean",
+   "code_score_mean",
+   "code_base_py_files"
+  ],
+  "django/django": [
+   "code_raises_std",
+   "code_raises_mean",
+   "code_raises_max",
+   "pub_len_words",
+   "pub_len_chars",
+   "pub_n_urls",
+   "code_imports_max",
+   "code_imports_std",
+   "code_query_terms",
+   "code_test_share",
+   "pub_n_code_lines",
+   "pub_has_stack_trace",
+   "code_score_mean",
+   "code_score_top_share",
+   "code_lines_mean",
+   "code_selected_bytes"
+  ],
+  "internetarchive/openlibrary": [
+   "code_raises_mean",
+   "code_raises_std",
+   "code_test_share",
+   "code_raises_max",
+   "pub_len_words",
+   "pub_n_urls",
+   "code_query_terms",
+   "code_imports_max",
+   "pub_len_chars",
+   "code_imports_std",
+   "pub_has_stack_trace",
+   "code_score_mean",
+   "pub_len_lines",
+   "code_max_indent_std",
+   "code_explicit_path_hits",
+   "pub_n_code_lines"
+  ],
+  "matplotlib/matplotlib": [
+   "pub_len_words",
+   "code_raises_std",
+   "code_raises_max",
+   "code_raises_mean",
+   "code_query_terms",
+   "pub_len_chars",
+   "pub_n_urls",
+   "code_imports_std",
+   "code_imports_max",
+   "code_test_share",
+   "pub_has_stack_trace",
+   "pub_len_lines",
+   "code_score_mean",
+   "pub_n_code_lines",
+   "code_score_top_share",
+   "code_lines_mean"
+  ],
+  "mwaskom/seaborn": [
+   "code_raises_std",
+   "code_raises_mean",
+   "code_raises_max",
+   "pub_len_words",
+   "code_imports_max",
+   "code_imports_std",
+   "pub_n_urls",
+   "code_test_share",
+   "pub_len_chars",
+   "code_query_terms",
+   "pub_has_stack_trace",
+   "pub_n_code_lines",
+   "code_score_mean",
+   "code_base_py_files",
+   "pub_len_lines",
+   "code_lines_mean"
+  ],
+  "pallets/flask": [
+   "code_raises_std",
+   "code_raises_mean",
+   "code_raises_max",
+   "pub_len_words",
+   "code_imports_max",
+   "code_imports_std",
+   "pub_n_urls",
+   "code_test_share",
+   "pub_len_chars",
+   "code_query_terms",
+   "pub_has_stack_trace",
+   "pub_n_code_lines",
+   "code_score_mean",
+   "code_base_py_files",
+   "pub_len_lines",
+   "code_lines_mean"
+  ],
+  "psf/requests": [
+   "code_raises_std",
+   "code_raises_mean",
+   "code_raises_max",
+   "pub_len_words",
+   "code_imports_max",
+   "code_imports_std",
+   "pub_n_urls",
+   "code_test_share",
+   "pub_len_chars",
+   "code_query_terms",
+   "pub_has_stack_trace",
+   "pub_n_code_lines",
+   "code_score_mean",
+   "code_base_py_files",
+   "pub_len_lines",
+   "code_lines_mean"
+  ],
+  "pydata/xarray": [
+   "pub_len_words",
+   "pub_len_chars",
+   "code_query_terms",
+   "code_raises_mean",
+   "code_raises_std",
+   "pub_n_urls",
+   "code_raises_max",
+   "pub_n_code_lines",
+   "code_test_share",
+   "code_imports_max",
+   "pub_len_lines",
+   "code_score_mean",
+   "code_imports_std",
+   "pub_has_stack_trace",
+   "code_score_top_share",
+   "code_explicit_path_hits"
+  ],
+  "pylint-dev/pylint": [
+   "code_imports_std",
+   "pub_len_words",
+   "pub_n_urls",
+   "code_raises_mean",
+   "code_imports_max",
+   "pub_len_chars",
+   "code_raises_std",
+   "code_query_terms",
+   "pub_has_stack_trace",
+   "code_raises_max",
+   "code_chars_std",
+   "code_chars_max",
+   "code_lines_std",
+   "code_lines_max",
+   "code_comment_share_std",
+   "code_score_top_share"
+  ],
+  "pytest-dev/pytest": [
+   "code_raises_mean",
+   "code_raises_std",
+   "code_raises_max",
+   "code_test_share",
+   "code_imports_std",
+   "code_imports_max",
+   "pub_n_urls",
+   "pub_len_words",
+   "code_lines_mean",
+   "code_imports_mean",
+   "code_selected_bytes",
+   "code_chars_mean",
+   "code_query_terms",
+   "pub_len_chars",
+   "code_base_py_files",
+   "code_mean_function_lines_max"
+  ],
+  "qutebrowser/qutebrowser": [
+   "code_raises_std",
+   "code_raises_mean",
+   "code_raises_max",
+   "code_imports_max",
+   "code_imports_std",
+   "pub_n_urls",
+   "pub_len_words",
+   "code_test_share",
+   "pub_len_chars",
+   "code_query_terms",
+   "code_base_py_files",
+   "pub_n_code_lines",
+   "code_lines_mean",
+   "pub_has_stack_trace",
+   "code_imports_mean",
+   "code_selected_bytes"
+  ],
+  "scikit-learn/scikit-learn": [
+   "code_test_share",
+   "pub_len_words",
+   "code_raises_std",
+   "pub_n_urls",
+   "code_query_terms",
+   "code_raises_max",
+   "pub_len_chars",
+   "code_raises_mean",
+   "pub_has_stack_trace",
+   "code_imports_max",
+   "code_imports_std",
+   "pub_n_code_lines",
+   "code_score_mean",
+   "code_base_py_files",
+   "code_mean_function_lines_mean",
+   "pub_len_lines"
+  ],
+  "sphinx-doc/sphinx": [
+   "code_imports_std",
+   "code_imports_max",
+   "code_raises_std",
+   "code_raises_mean",
+   "code_raises_max",
+   "pub_len_words",
+   "code_test_share",
+   "code_query_terms",
+   "pub_len_chars",
+   "pub_n_urls",
+   "pub_has_stack_trace",
+   "code_score_mean",
+   "code_base_bytes",
+   "pub_n_code_lines",
+   "code_max_indent_std",
+   "code_explicit_path_hits"
+  ],
+  "sympy/sympy": [
+   "code_test_share",
+   "code_raises_std",
+   "code_raises_mean",
+   "code_raises_max",
+   "code_imports_max",
+   "code_imports_std",
+   "pub_n_urls",
+   "pub_len_words",
+   "code_query_terms",
+   "pub_has_stack_trace",
+   "pub_len_chars",
+   "code_base_py_files",
+   "code_score_mean",
+   "code_mean_function_lines_max",
+   "pub_n_code_lines",
+   "code_mean_function_lines_mean"
+  ]
+ },
+ "counts": [
+  {
+   "feature": "code_raises_std",
+   "folds": 15,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_raises_mean",
+   "folds": 15,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_raises_max",
+   "folds": 15,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_imports_max",
+   "folds": 15,
+   "group": "G1 static"
+  },
+  {
+   "feature": "pub_len_words",
+   "folds": 15,
+   "group": "G1 static"
+  },
+  {
+   "feature": "pub_n_urls",
+   "folds": 15,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_imports_std",
+   "folds": 15,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_query_terms",
+   "folds": 15,
+   "group": "G2 retrieval"
+  },
+  {
+   "feature": "pub_len_chars",
+   "folds": 15,
+   "group": "G1 static"
+  },
+  {
+   "feature": "pub_has_stack_trace",
+   "folds": 14,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_test_share",
+   "folds": 13,
+   "group": "G1 static"
+  },
+  {
+   "feature": "pub_n_code_lines",
+   "folds": 12,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_score_mean",
+   "folds": 12,
+   "group": "G2 retrieval"
+  },
+  {
+   "feature": "pub_len_lines",
+   "folds": 8,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_lines_mean",
+   "folds": 8,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_base_py_files",
+   "folds": 8,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_score_top_share",
+   "folds": 5,
+   "group": "G2 retrieval"
+  },
+  {
+   "feature": "code_imports_mean",
+   "folds": 4,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_selected_bytes",
+   "folds": 4,
+   "group": "G2 retrieval"
+  },
+  {
+   "feature": "code_explicit_path_hits",
+   "folds": 3,
+   "group": "G2 retrieval"
+  },
+  {
+   "feature": "code_chars_mean",
+   "folds": 2,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_max_indent_std",
+   "folds": 2,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_mean_function_lines_max",
+   "folds": 2,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_mean_function_lines_mean",
+   "folds": 2,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_chars_std",
+   "folds": 1,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_chars_max",
+   "folds": 1,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_lines_std",
+   "folds": 1,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_lines_max",
+   "folds": 1,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_comment_share_std",
+   "folds": 1,
+   "group": "G1 static"
+  },
+  {
+   "feature": "code_base_bytes",
+   "folds": 1,
+   "group": "G1 static"
+  }
+ ],
+ "always": [
+  "code_raises_std",
+  "code_raises_mean",
+  "code_raises_max",
+  "code_imports_max",
+  "pub_len_words",
+  "pub_n_urls",
+  "code_imports_std",
+  "code_query_terms",
+  "pub_len_chars"
+ ],
+ "computed_by_group": {
+  "G1 static": 69,
+  "G2 retrieval": 9
+ }
+}

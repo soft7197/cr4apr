@@ -1,0 +1,331 @@
+{
+  "original_file_hashes_unchanged": {
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\model.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\repeat_model.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\cost_model.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\cost_train.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\prepare_seed3.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\sources\\previous_model.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\inputs\\data.npz": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\inputs\\seed3.npz": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\inputs\\repeats.npz": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\original_rule\\inputs\\practical.npz": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\model.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\repeat_model.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\cost_model.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\cost_train.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\prepare_seed3.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\sources\\previous_model.py": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\inputs\\data.npz": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\inputs\\seed3.npz": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\inputs\\repeats.npz": true,
+    "D:\\SAC2027\\additional_experiments\\agentless_new_sample_20261007\\new_sample_rule\\inputs\\practical.npz": true
+  },
+  "artifact_files_unchanged": {
+    "reports\\v2\\seed3_router_20260924\\model.py": true,
+    "reports\\v2\\seed3_router_20260924\\repeat_model.py": true,
+    "reports\\v2\\seed3_router_20260924\\cost_model.py": true,
+    "reports\\v2\\seed3_router_20260924\\cost_train.py": true,
+    "reports\\v2\\seed3_router_20260924\\prepare_seed3.py": true,
+    "reports\\v2\\seed3_router_20260924\\sources\\previous_model.py": true,
+    "reports\\v2\\seed3_router_20260924\\inputs\\data.npz": true,
+    "reports\\v2\\seed3_router_20260924\\inputs\\seed3.npz": true,
+    "reports\\v2\\seed3_router_20260924\\inputs\\repeats.npz": true,
+    "reports\\v2\\seed3_router_20260924\\inputs\\practical.npz": true
+  },
+  "accelerated_observed_predictions": {
+    "l2_only": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "l3_only": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "feature_anchor": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "probability_stop": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "multi_budget_stop": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "repeat_training": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "cost_weight": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "portfolio": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "portfolio_probability_stop": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    },
+    "portfolio_anchor": {
+      "p": true,
+      "gain": true,
+      "loss": true,
+      "pref": true,
+      "cost": true,
+      "refs": true,
+      "all_actions": true
+    }
+  },
+  "recorded_costs_preserved": true,
+  "original_outcomes_preserved": true,
+  "alternative_costs_equal_original_prefix_costs": true,
+  "original_headline_actions_reproduced": true,
+  "candidates": {
+    "more_repairs": {
+      "index": 13945,
+      "policy": {
+        "component": "multi_budget_stop",
+        "blend": 0.0,
+        "threshold": 0.1,
+        "cost_id": 1,
+        "rule_id": 7,
+        "rule": [
+          "utility",
+          0.04,
+          0.0
+        ],
+        "resolved": 267,
+        "pflops": 5.007524657494084,
+        "unknown": 0,
+        "absent": 0,
+        "declines": 0
+      },
+      "changed_decisions": 11,
+      "gained_over_A": 3,
+      "lost_from_A": 0,
+      "added_selector_uses": 11,
+      "repaired_with_added_selector": 6,
+      "gained_bugs": [
+        "matplotlib__matplotlib-23299",
+        "matplotlib__matplotlib-24149",
+        "scikit-learn__scikit-learn-14053"
+      ],
+      "lost_bugs": [],
+      "choices": {
+        "acr-qwen38@L3": 584,
+        "agentless-qwen38@L1": 114,
+        "agentless-qwen38@L2": 14,
+        "acr-qwen38@L2": 10,
+        "agentless-qwen38@L3:new_sample": 11
+      },
+      "cost_source": "Recorded prefix costs plus the same one-time embedding charge as the original experiment."
+    },
+    "less_cost": {
+      "index": 23467,
+      "policy": {
+        "component": "portfolio",
+        "blend": 0.0,
+        "threshold": 0.03,
+        "cost_id": 1,
+        "rule_id": 7,
+        "rule": [
+          "utility",
+          0.04,
+          0.0
+        ],
+        "resolved": 264,
+        "pflops": 4.9368556086644295,
+        "unknown": 0,
+        "absent": 0,
+        "declines": 0
+      },
+      "changed_decisions": 41,
+      "gained_over_A": 1,
+      "lost_from_A": 1,
+      "added_selector_uses": 41,
+      "repaired_with_added_selector": 7,
+      "gained_bugs": [
+        "scikit-learn__scikit-learn-14053"
+      ],
+      "lost_bugs": [
+        "instance_internetarchive__openlibrary-6a117fab6c963b74dc1ba907d838e74f76d34a4b-v13642507b4fc1f8d234172bf8129942da2c2ca26"
+      ],
+      "choices": {
+        "acr-qwen38@L3": 554,
+        "agentless-qwen38@L1": 114,
+        "agentless-qwen38@L2": 14,
+        "acr-qwen38@L2": 10,
+        "agentless-qwen38@L3:new_sample": 41
+      },
+      "cost_source": "Recorded prefix costs plus the same one-time embedding charge as the original experiment."
+    },
+    "preserve_266": {
+      "index": 14754,
+      "policy": {
+        "component": "multi_budget_stop",
+        "blend": 0.1,
+        "threshold": 0.1,
+        "cost_id": 0,
+        "rule_id": 57,
+        "rule": [
+          "kappa",
+          0.5,
+          0.0
+        ],
+        "resolved": 266,
+        "pflops": 4.981665142013729,
+        "unknown": 0,
+        "absent": 0,
+        "declines": 0
+      },
+      "changed_decisions": 67,
+      "gained_over_A": 3,
+      "lost_from_A": 1,
+      "added_selector_uses": 11,
+      "repaired_with_added_selector": 6,
+      "gained_bugs": [
+        "matplotlib__matplotlib-23299",
+        "matplotlib__matplotlib-24149",
+        "scikit-learn__scikit-learn-14053"
+      ],
+      "lost_bugs": [
+        "django__django-13315"
+      ],
+      "choices": {
+        "acr-qwen38@L3": 567,
+        "agentless-qwen38@L1": 93,
+        "agentless-qwen38@L2": 47,
+        "acr-qwen38@L2": 15,
+        "agentless-qwen38@L3:new_sample": 11
+      },
+      "cost_source": "Recorded prefix costs plus the same one-time embedding charge as the original experiment."
+    },
+    "standalone_268": {
+      "index": 147,
+      "policy": {
+        "candidate": 0,
+        "cost_id": 2,
+        "rule_id": 9,
+        "rule": [
+          "utility",
+          0.06,
+          0.0
+        ],
+        "resolved": 268,
+        "pflops": 5.616145359310335,
+        "unknown": 0,
+        "absent": 0,
+        "declines": 0,
+        "gained": 8,
+        "lost": 3,
+        "both": 0.0068212824010914054,
+        "saving": 0.025126890016562403
+      },
+      "changed_decisions": 143,
+      "gained_over_A": 11,
+      "lost_from_A": 7,
+      "added_selector_uses": 0,
+      "repaired_with_added_selector": 0,
+      "gained_bugs": [
+        "django__django-13406",
+        "django__django-13449",
+        "django__django-13925",
+        "django__django-13933",
+        "django__django-15525",
+        "instance_ansible__ansible-1ee70fc272aff6bf3415357c6e13c5de5b928d9b-v1055803c3a812189a1133297f7f5468579283f86",
+        "instance_ansible__ansible-f327e65d11bb905ed9f15996024f857a95592629-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+        "instance_ansible__ansible-f8ef34672b961a95ec7282643679492862c688ec-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+        "matplotlib__matplotlib-25775",
+        "matplotlib__matplotlib-26342",
+        "psf__requests-5414"
+      ],
+      "lost_bugs": [
+        "django__django-13297",
+        "django__django-13590",
+        "django__django-15277",
+        "django__django-16136",
+        "django__django-16454",
+        "django__django-16877",
+        "instance_ansible__ansible-1a4644ff15355fd696ac5b9d074a566a80fe7ca3-v30a923fb5c164d6cd18280c02422f75e611e8fb2"
+      ],
+      "choices": {
+        "acr-qwen38@L3": 693,
+        "agentless-qwen38@L1": 35,
+        "acr-qwen38@L2": 4,
+        "agentless-devstral@L1": 1
+      },
+      "cost_source": "Recorded prefix costs plus the same one-time embedding charge as the original experiment."
+    }
+  },
+  "original_component_predictions_exact": {
+    "p": true,
+    "gain": true,
+    "loss": true,
+    "pref": true,
+    "cost": true,
+    "refs": true
+  },
+  "cost_forest_cache_identity": [
+    {
+      "repeated": false,
+      "training_rows": 638,
+      "exact_prediction_match": true,
+      "maximum_difference": 0.0
+    },
+    {
+      "repeated": true,
+      "training_rows": 1694,
+      "exact_prediction_match": true,
+      "maximum_difference": 0.0
+    }
+  ]
+}

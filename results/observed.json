@@ -1,0 +1,4031 @@
+{
+  "draw": -1,
+  "baseline": {
+    "resolved": 263,
+    "pflops": 5.760898830623966,
+    "unknown": 0,
+    "absent": 0,
+    "declines": 0,
+    "gained": 0,
+    "lost": 0,
+    "both": 0.0,
+    "saving": 0.0
+  },
+  "repair_first": {
+    "resolved": 263,
+    "pflops": 5.605868332983382,
+    "unknown": 0,
+    "absent": 0,
+    "declines": 0,
+    "gained": 4,
+    "lost": 4,
+    "both": 0.0,
+    "saving": 0.02691081759958496
+  },
+  "cost_first": {
+    "resolved": 259,
+    "pflops": 5.48344808807398,
+    "unknown": 0,
+    "absent": 0,
+    "declines": 0,
+    "gained": 5,
+    "lost": 9,
+    "both": -0.005457025920873124,
+    "saving": 0.048161016311396514
+  },
+  "ten_percent": {
+    "resolved": 260,
+    "pflops": 4.959350071475839,
+    "unknown": 0,
+    "absent": 0,
+    "declines": 0,
+    "gained": 8,
+    "lost": 11,
+    "both": -0.004092769440654843,
+    "saving": 0.13913605892317168
+  },
+  "best": {
+    "candidate": 0,
+    "cost_id": 0,
+    "rule_id": 3,
+    "rule": [
+      "utility",
+      0.005,
+      0.0
+    ],
+    "resolved": 266,
+    "pflops": 5.680150244598251,
+    "unknown": 0,
+    "absent": 0,
+    "declines": 0,
+    "gained": 4,
+    "lost": 1,
+    "both": 0.004092769440654843,
+    "saving": 0.014016664482366714
+  },
+  "lowest_cost": {
+    "candidate": 0,
+    "cost_id": 1,
+    "rule_id": 7,
+    "rule": [
+      "utility",
+      0.04,
+      0.0
+    ],
+    "resolved": 264,
+    "pflops": 5.009962983401219,
+    "unknown": 0,
+    "absent": 0,
+    "declines": 0,
+    "gained": 12,
+    "lost": 11,
+    "both": 0.001364256480218281,
+    "saving": 0.13035046601250813
+  },
+  "curves": [
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 0,
+      "rule": [
+        "utility",
+        0.0,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 1,
+      "rule": [
+        "utility",
+        0.001,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 2,
+      "rule": [
+        "utility",
+        0.002,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 3,
+      "rule": [
+        "utility",
+        0.005,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.680150244598251,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.014016664482366714
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 4,
+      "rule": [
+        "utility",
+        0.01,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.656822350749034,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.018066014164608974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 5,
+      "rule": [
+        "utility",
+        0.02,
+        0.0
+      ],
+      "resolved": 261,
+      "pflops": 5.586939420951157,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 5,
+      "lost": 7,
+      "both": -0.002728512960436562,
+      "saving": 0.03019657431720039
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 6,
+      "rule": [
+        "utility",
+        0.03,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.363540912794595,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 10,
+      "lost": 9,
+      "both": 0.001364256480218281,
+      "saving": 0.06897498628461994
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 7,
+      "rule": [
+        "utility",
+        0.04,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.054729512507409,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 12,
+      "lost": 12,
+      "both": 0.0,
+      "saving": 0.12257971175655441
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 8,
+      "rule": [
+        "utility",
+        0.05,
+        0.0
+      ],
+      "resolved": 243,
+      "pflops": 4.674822220592571,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 14,
+      "lost": 34,
+      "both": -0.027285129604365622,
+      "saving": 0.18852554817626643
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 9,
+      "rule": [
+        "utility",
+        0.06,
+        0.0
+      ],
+      "resolved": 230,
+      "pflops": 4.098038194006815,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 15,
+      "lost": 48,
+      "both": -0.045020463847203276,
+      "saving": 0.288646040402179
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 10,
+      "rule": [
+        "utility",
+        0.08,
+        0.0
+      ],
+      "resolved": 198,
+      "pflops": 2.781932980191053,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 19,
+      "lost": 84,
+      "both": -0.08867667121418826,
+      "saving": 0.5171008792234353
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 11,
+      "rule": [
+        "utility",
+        0.1,
+        0.0
+      ],
+      "resolved": 128,
+      "pflops": 1.7746284953187026,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 19,
+      "gained": 18,
+      "lost": 153,
+      "both": -0.18417462482946795,
+      "saving": 0.6919528449475494
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 12,
+      "rule": [
+        "utility",
+        0.12,
+        0.0
+      ],
+      "resolved": 76,
+      "pflops": 1.142570784166827,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 213,
+      "gained": 12,
+      "lost": 199,
+      "both": -0.2551159618008186,
+      "saving": 0.8016679657533451
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 13,
+      "rule": [
+        "utility",
+        0.16,
+        0.0
+      ],
+      "resolved": 28,
+      "pflops": 0.49269089089085993,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 470,
+      "gained": 6,
+      "lost": 241,
+      "both": -0.32060027285129605,
+      "saving": 0.9144767326459894
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 14,
+      "rule": [
+        "utility",
+        0.24,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.005307646313811775,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 731,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9990786773956875
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 15,
+      "rule": [
+        "utility",
+        0.32,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.002009969405276158,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 732,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9996511014228211
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 16,
+      "rule": [
+        "near",
+        0.005,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 17,
+      "rule": [
+        "near",
+        0.005,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 18,
+      "rule": [
+        "near",
+        0.005,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 19,
+      "rule": [
+        "near",
+        0.01,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 20,
+      "rule": [
+        "near",
+        0.01,
+        0.1
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 21,
+      "rule": [
+        "near",
+        0.01,
+        0.2
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 22,
+      "rule": [
+        "near",
+        0.02,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 23,
+      "rule": [
+        "near",
+        0.02,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 24,
+      "rule": [
+        "near",
+        0.02,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 25,
+      "rule": [
+        "near",
+        0.04,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 26,
+      "rule": [
+        "near",
+        0.04,
+        0.1
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 27,
+      "rule": [
+        "near",
+        0.04,
+        0.2
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 28,
+      "rule": [
+        "near",
+        0.08,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 29,
+      "rule": [
+        "near",
+        0.08,
+        0.1
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 30,
+      "rule": [
+        "near",
+        0.08,
+        0.2
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 31,
+      "rule": [
+        "ratio",
+        0.05,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 32,
+      "rule": [
+        "ratio",
+        0.05,
+        0.1
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 33,
+      "rule": [
+        "ratio",
+        0.05,
+        0.2
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 34,
+      "rule": [
+        "ratio",
+        0.1,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 35,
+      "rule": [
+        "ratio",
+        0.1,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 36,
+      "rule": [
+        "ratio",
+        0.1,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 37,
+      "rule": [
+        "ratio",
+        0.2,
+        0.0
+      ],
+      "resolved": 261,
+      "pflops": 5.5942794233259745,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 6,
+      "both": -0.002728512960436562,
+      "saving": 0.028922467169926847
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 38,
+      "rule": [
+        "ratio",
+        0.2,
+        0.1
+      ],
+      "resolved": 261,
+      "pflops": 5.5942794233259745,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 6,
+      "both": -0.002728512960436562,
+      "saving": 0.028922467169926847
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 39,
+      "rule": [
+        "ratio",
+        0.2,
+        0.2
+      ],
+      "resolved": 261,
+      "pflops": 5.5942794233259745,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 6,
+      "both": -0.002728512960436562,
+      "saving": 0.028922467169926847
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 40,
+      "rule": [
+        "protected",
+        0.001,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.752589218914823,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.0014424158370862142
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 41,
+      "rule": [
+        "protected",
+        0.001,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.76666804489388,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0010014434274119787,
+      "saving": -0.0010014434274119787
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 42,
+      "rule": [
+        "protected",
+        0.005,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.72881344247836,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005569510781033906
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 43,
+      "rule": [
+        "protected",
+        0.005,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.7683537965465845,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0012940629824965968,
+      "saving": -0.0012940629824965968
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 44,
+      "rule": [
+        "protected",
+        0.01,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.7278710918200355,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005733087800181585
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 45,
+      "rule": [
+        "protected",
+        0.01,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.7683537965465845,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0012940629824965968,
+      "saving": -0.0012940629824965968
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 46,
+      "rule": [
+        "protected",
+        0.02,
+        1.5
+      ],
+      "resolved": 265,
+      "pflops": 5.680492003574642,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 3,
+      "lost": 1,
+      "both": 0.002728512960436562,
+      "saving": 0.013957340584058687
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 47,
+      "rule": [
+        "protected",
+        0.02,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.7278710918200355,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005733087800181585
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 48,
+      "rule": [
+        "kappa",
+        0.05,
+        0.0
+      ],
+      "resolved": 0,
+      "pflops": 0.0012147273485704553,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 733,
+      "gained": 0,
+      "lost": 263,
+      "both": -0.3587994542974079,
+      "saving": 0.999789142738957
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 49,
+      "rule": [
+        "kappa",
+        0.1,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.002009969405276158,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 732,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9996511014228211
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 50,
+      "rule": [
+        "kappa",
+        0.15,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.005307646313811775,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 731,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9990786773956875
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 51,
+      "rule": [
+        "kappa",
+        0.2,
+        0.0
+      ],
+      "resolved": 13,
+      "pflops": 0.2160817381733726,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 628,
+      "gained": 4,
+      "lost": 254,
+      "both": -0.34106412005457026,
+      "saving": 0.9624916624078316
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 52,
+      "rule": [
+        "kappa",
+        0.25,
+        0.0
+      ],
+      "resolved": 59,
+      "pflops": 0.8248512161919144,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 327,
+      "gained": 11,
+      "lost": 215,
+      "both": -0.2783083219645293,
+      "saving": 0.8568190068176265
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 53,
+      "rule": [
+        "kappa",
+        0.3,
+        0.0
+      ],
+      "resolved": 126,
+      "pflops": 1.6429660018676444,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 34,
+      "gained": 17,
+      "lost": 154,
+      "both": -0.1869031377899045,
+      "saving": 0.7148073503506234
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 54,
+      "rule": [
+        "kappa",
+        0.35,
+        0.0
+      ],
+      "resolved": 195,
+      "pflops": 2.554462659368836,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 19,
+      "lost": 87,
+      "both": -0.0927694406548431,
+      "saving": 0.5565860928177139
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 55,
+      "rule": [
+        "kappa",
+        0.4,
+        0.0
+      ],
+      "resolved": 222,
+      "pflops": 3.6419075181657155,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 15,
+      "lost": 56,
+      "both": -0.05593451568894952,
+      "saving": 0.3678230385151099
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 56,
+      "rule": [
+        "kappa",
+        0.45,
+        0.0
+      ],
+      "resolved": 240,
+      "pflops": 4.4248211995847155,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 14,
+      "lost": 37,
+      "both": -0.03137789904502047,
+      "saving": 0.23192173136887725
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 57,
+      "rule": [
+        "kappa",
+        0.5,
+        0.0
+      ],
+      "resolved": 256,
+      "pflops": 4.878567752954711,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 12,
+      "lost": 19,
+      "both": -0.009549795361527967,
+      "saving": 0.1531585788278266
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 58,
+      "rule": [
+        "kappa",
+        0.55,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.187084486113296,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 12,
+      "lost": 11,
+      "both": 0.001364256480218281,
+      "saving": 0.09960500286177046
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 59,
+      "rule": [
+        "kappa",
+        0.6,
+        0.0
+      ],
+      "resolved": 262,
+      "pflops": 5.372252721170198,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 8,
+      "lost": 9,
+      "both": -0.001364256480218281,
+      "saving": 0.06746275553179153
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 60,
+      "rule": [
+        "kappa",
+        0.65,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.5146528621849535,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04274436605795098
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 61,
+      "rule": [
+        "kappa",
+        0.7,
+        0.0
+      ],
+      "resolved": 261,
+      "pflops": 5.585253082209808,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 5,
+      "lost": 7,
+      "both": -0.002728512960436562,
+      "saving": 0.030489295781494254
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 62,
+      "rule": [
+        "kappa",
+        0.75,
+        0.0
+      ],
+      "resolved": 262,
+      "pflops": 5.620702742046165,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 5,
+      "both": -0.001364256480218281,
+      "saving": 0.024335801183062403
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 63,
+      "rule": [
+        "kappa",
+        0.8,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.656822350749034,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.018066014164608974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 64,
+      "rule": [
+        "kappa",
+        0.85,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 65,
+      "rule": [
+        "kappa",
+        0.9,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.680150244598251,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.014016664482366714
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 66,
+      "rule": [
+        "kappa",
+        0.95,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.701293581606332,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 3,
+      "lost": 0,
+      "both": 0.004092769440654843,
+      "saving": 0.010346518966933246
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 67,
+      "rule": [
+        "kappa",
+        0.99,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 0,
+      "rule_id": 68,
+      "rule": [
+        "kappa",
+        1.0,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 0,
+      "rule": [
+        "utility",
+        0.0,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 1,
+      "rule": [
+        "utility",
+        0.001,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 2,
+      "rule": [
+        "utility",
+        0.002,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 3,
+      "rule": [
+        "utility",
+        0.005,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.680150244598251,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.014016664482366714
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 4,
+      "rule": [
+        "utility",
+        0.01,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.659402752107811,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.017618097713610132
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 5,
+      "rule": [
+        "utility",
+        0.02,
+        0.0
+      ],
+      "resolved": 262,
+      "pflops": 5.600992488415997,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 6,
+      "lost": 7,
+      "both": -0.001364256480218281,
+      "saving": 0.027757186319248277
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 6,
+      "rule": [
+        "utility",
+        0.03,
+        0.0
+      ],
+      "resolved": 262,
+      "pflops": 5.388150355104321,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 8,
+      "lost": 9,
+      "both": -0.001364256480218281,
+      "saving": 0.0647031802638466
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 7,
+      "rule": [
+        "utility",
+        0.04,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.009962983401219,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 12,
+      "lost": 11,
+      "both": 0.001364256480218281,
+      "saving": 0.13035046601250813
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 8,
+      "rule": [
+        "utility",
+        0.05,
+        0.0
+      ],
+      "resolved": 245,
+      "pflops": 4.705851697373308,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 14,
+      "lost": 32,
+      "both": -0.02455661664392906,
+      "saving": 0.18313932673877298
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 9,
+      "rule": [
+        "utility",
+        0.06,
+        0.0
+      ],
+      "resolved": 231,
+      "pflops": 4.2065297554137615,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 15,
+      "lost": 47,
+      "both": -0.04365620736698499,
+      "saving": 0.26981363861962665
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 10,
+      "rule": [
+        "utility",
+        0.08,
+        0.0
+      ],
+      "resolved": 197,
+      "pflops": 2.8254539541230725,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 18,
+      "lost": 84,
+      "both": -0.09004092769440655,
+      "saving": 0.5095463334465385
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 11,
+      "rule": [
+        "utility",
+        0.1,
+        0.0
+      ],
+      "resolved": 122,
+      "pflops": 1.6718666397734292,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 19,
+      "gained": 16,
+      "lost": 157,
+      "both": -0.19236016371077763,
+      "saving": 0.7097906613311679
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 12,
+      "rule": [
+        "utility",
+        0.12,
+        0.0
+      ],
+      "resolved": 72,
+      "pflops": 1.0413026079438772,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 189,
+      "gained": 11,
+      "lost": 202,
+      "both": -0.2605729877216917,
+      "saving": 0.8192465032698564
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 13,
+      "rule": [
+        "utility",
+        0.16,
+        0.0
+      ],
+      "resolved": 30,
+      "pflops": 0.44657912262420607,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 464,
+      "gained": 6,
+      "lost": 239,
+      "both": -0.3178717598908595,
+      "saving": 0.9224809989284543
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 14,
+      "rule": [
+        "utility",
+        0.24,
+        0.0
+      ],
+      "resolved": 2,
+      "pflops": 0.004741399317500115,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 731,
+      "gained": 0,
+      "lost": 261,
+      "both": -0.35607094133697137,
+      "saving": 0.9991769688277989
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 15,
+      "rule": [
+        "utility",
+        0.32,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.002009969405276158,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 732,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9996511014228211
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 16,
+      "rule": [
+        "near",
+        0.005,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 17,
+      "rule": [
+        "near",
+        0.005,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 18,
+      "rule": [
+        "near",
+        0.005,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 19,
+      "rule": [
+        "near",
+        0.01,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 20,
+      "rule": [
+        "near",
+        0.01,
+        0.1
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 21,
+      "rule": [
+        "near",
+        0.01,
+        0.2
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 22,
+      "rule": [
+        "near",
+        0.02,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 23,
+      "rule": [
+        "near",
+        0.02,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 24,
+      "rule": [
+        "near",
+        0.02,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 25,
+      "rule": [
+        "near",
+        0.04,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 26,
+      "rule": [
+        "near",
+        0.04,
+        0.1
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 27,
+      "rule": [
+        "near",
+        0.04,
+        0.2
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 28,
+      "rule": [
+        "near",
+        0.08,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 29,
+      "rule": [
+        "near",
+        0.08,
+        0.1
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 30,
+      "rule": [
+        "near",
+        0.08,
+        0.2
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 31,
+      "rule": [
+        "ratio",
+        0.05,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 32,
+      "rule": [
+        "ratio",
+        0.05,
+        0.1
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 33,
+      "rule": [
+        "ratio",
+        0.05,
+        0.2
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 34,
+      "rule": [
+        "ratio",
+        0.1,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 35,
+      "rule": [
+        "ratio",
+        0.1,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 36,
+      "rule": [
+        "ratio",
+        0.1,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 37,
+      "rule": [
+        "ratio",
+        0.2,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.582862009599839,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 5,
+      "lost": 5,
+      "both": 0.0,
+      "saving": 0.030904347786445012
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 38,
+      "rule": [
+        "ratio",
+        0.2,
+        0.1
+      ],
+      "resolved": 263,
+      "pflops": 5.582862009599839,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 5,
+      "lost": 5,
+      "both": 0.0,
+      "saving": 0.030904347786445012
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 39,
+      "rule": [
+        "ratio",
+        0.2,
+        0.2
+      ],
+      "resolved": 263,
+      "pflops": 5.582862009599839,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 5,
+      "lost": 5,
+      "both": 0.0,
+      "saving": 0.030904347786445012
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 40,
+      "rule": [
+        "protected",
+        0.001,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.752589218914823,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.0014424158370862142
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 41,
+      "rule": [
+        "protected",
+        0.001,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.76666804489388,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0010014434274119787,
+      "saving": -0.0010014434274119787
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 42,
+      "rule": [
+        "protected",
+        0.005,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.72881344247836,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005569510781033906
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 43,
+      "rule": [
+        "protected",
+        0.005,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.7683537965465845,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0012940629824965968,
+      "saving": -0.0012940629824965968
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 44,
+      "rule": [
+        "protected",
+        0.01,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.7278710918200355,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005733087800181585
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 45,
+      "rule": [
+        "protected",
+        0.01,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.7683537965465845,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0012940629824965968,
+      "saving": -0.0012940629824965968
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 46,
+      "rule": [
+        "protected",
+        0.02,
+        1.5
+      ],
+      "resolved": 265,
+      "pflops": 5.680492003574642,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 3,
+      "lost": 1,
+      "both": 0.002728512960436562,
+      "saving": 0.013957340584058687
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 47,
+      "rule": [
+        "protected",
+        0.02,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.72881344247836,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005569510781033906
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 48,
+      "rule": [
+        "kappa",
+        0.05,
+        0.0
+      ],
+      "resolved": 0,
+      "pflops": 0.0012147273485704553,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 733,
+      "gained": 0,
+      "lost": 263,
+      "both": -0.3587994542974079,
+      "saving": 0.999789142738957
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 49,
+      "rule": [
+        "kappa",
+        0.1,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.002009969405276158,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 732,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9996511014228211
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 50,
+      "rule": [
+        "kappa",
+        0.15,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.002009969405276158,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 732,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9996511014228211
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 51,
+      "rule": [
+        "kappa",
+        0.2,
+        0.0
+      ],
+      "resolved": 11,
+      "pflops": 0.21691118326036837,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 595,
+      "gained": 4,
+      "lost": 256,
+      "both": -0.34379263301500684,
+      "saving": 0.9623476839920699
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 52,
+      "rule": [
+        "kappa",
+        0.25,
+        0.0
+      ],
+      "resolved": 57,
+      "pflops": 0.788668481583727,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 307,
+      "gained": 9,
+      "lost": 215,
+      "both": -0.2810368349249659,
+      "saving": 0.8630997514847338
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 53,
+      "rule": [
+        "kappa",
+        0.3,
+        0.0
+      ],
+      "resolved": 120,
+      "pflops": 1.5951750537394553,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 23,
+      "gained": 15,
+      "lost": 158,
+      "both": -0.19508867667121418,
+      "saving": 0.7231030954302176
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 54,
+      "rule": [
+        "kappa",
+        0.35,
+        0.0
+      ],
+      "resolved": 186,
+      "pflops": 2.6009259755913283,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 19,
+      "lost": 96,
+      "both": -0.10504774897680765,
+      "saving": 0.5485208034264992
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 55,
+      "rule": [
+        "kappa",
+        0.4,
+        0.0
+      ],
+      "resolved": 223,
+      "pflops": 3.6977286241216882,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 15,
+      "lost": 55,
+      "both": -0.054570259208731244,
+      "saving": 0.35813338632763575
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 56,
+      "rule": [
+        "kappa",
+        0.45,
+        0.0
+      ],
+      "resolved": 240,
+      "pflops": 4.49867057364175,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 14,
+      "lost": 37,
+      "both": -0.03137789904502047,
+      "saving": 0.21910265986141328
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 57,
+      "rule": [
+        "kappa",
+        0.5,
+        0.0
+      ],
+      "resolved": 258,
+      "pflops": 4.941315508266755,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 12,
+      "lost": 17,
+      "both": -0.0068212824010914054,
+      "saving": 0.1422665709733426
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 58,
+      "rule": [
+        "kappa",
+        0.55,
+        0.0
+      ],
+      "resolved": 262,
+      "pflops": 5.150421827754125,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 10,
+      "lost": 11,
+      "both": -0.001364256480218281,
+      "saving": 0.10596905462471377
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 59,
+      "rule": [
+        "kappa",
+        0.6,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.399083706905578,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 8,
+      "lost": 8,
+      "both": 0.0,
+      "saving": 0.06280532506404041
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 60,
+      "rule": [
+        "kappa",
+        0.65,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.558202011619329,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.035184929463981364
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 61,
+      "rule": [
+        "kappa",
+        0.7,
+        0.0
+      ],
+      "resolved": 262,
+      "pflops": 5.600876758567217,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 6,
+      "lost": 7,
+      "both": -0.001364256480218281,
+      "saving": 0.027777275172078918
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 62,
+      "rule": [
+        "kappa",
+        0.75,
+        0.0
+      ],
+      "resolved": 262,
+      "pflops": 5.619230543887402,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 5,
+      "both": -0.001364256480218281,
+      "saving": 0.024591351263361837
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 63,
+      "rule": [
+        "kappa",
+        0.8,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.656822350749034,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.018066014164608974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 64,
+      "rule": [
+        "kappa",
+        0.85,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 65,
+      "rule": [
+        "kappa",
+        0.9,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.680150244598251,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.014016664482366714
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 66,
+      "rule": [
+        "kappa",
+        0.95,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.700741644895698,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 3,
+      "lost": 1,
+      "both": 0.002728512960436562,
+      "saving": 0.010442326362074457
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 67,
+      "rule": [
+        "kappa",
+        0.99,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 1,
+      "rule_id": 68,
+      "rule": [
+        "kappa",
+        1.0,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 0,
+      "rule": [
+        "utility",
+        0.0,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 1,
+      "rule": [
+        "utility",
+        0.001,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 2,
+      "rule": [
+        "utility",
+        0.002,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 3,
+      "rule": [
+        "utility",
+        0.005,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.680150244598251,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.014016664482366714
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 4,
+      "rule": [
+        "utility",
+        0.01,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.659402752107811,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.017618097713610132
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 5,
+      "rule": [
+        "utility",
+        0.02,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.603744833361132,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.027279423208654535
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 6,
+      "rule": [
+        "utility",
+        0.03,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.40663939097067,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 8,
+      "lost": 7,
+      "both": 0.001364256480218281,
+      "saving": 0.06149377902109866
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 7,
+      "rule": [
+        "utility",
+        0.04,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.088588763886706,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 12,
+      "lost": 11,
+      "both": 0.001364256480218281,
+      "saving": 0.11670228665766073
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 8,
+      "rule": [
+        "utility",
+        0.05,
+        0.0
+      ],
+      "resolved": 253,
+      "pflops": 4.839282936557021,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 13,
+      "lost": 23,
+      "both": -0.013642564802182811,
+      "saving": 0.1599777953342611
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 9,
+      "rule": [
+        "utility",
+        0.06,
+        0.0
+      ],
+      "resolved": 238,
+      "pflops": 4.5097109022271225,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 15,
+      "lost": 40,
+      "both": -0.034106412005457026,
+      "saving": 0.217186235200962
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 10,
+      "rule": [
+        "utility",
+        0.08,
+        0.0
+      ],
+      "resolved": 208,
+      "pflops": 3.2451609216554487,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 17,
+      "lost": 72,
+      "both": -0.07503410641200546,
+      "saving": 0.43669190918529577
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 11,
+      "rule": [
+        "utility",
+        0.1,
+        0.0
+      ],
+      "resolved": 136,
+      "pflops": 1.6971076740504867,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 17,
+      "gained": 18,
+      "lost": 145,
+      "both": -0.17326057298772168,
+      "saving": 0.7054092210352751
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 12,
+      "rule": [
+        "utility",
+        0.12,
+        0.0
+      ],
+      "resolved": 77,
+      "pflops": 1.0596370972555935,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 207,
+      "gained": 11,
+      "lost": 197,
+      "both": -0.25375170532060026,
+      "saving": 0.8160639288399336
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 13,
+      "rule": [
+        "utility",
+        0.16,
+        0.0
+      ],
+      "resolved": 24,
+      "pflops": 0.43387942059294426,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 479,
+      "gained": 5,
+      "lost": 244,
+      "both": -0.32605729877216916,
+      "saving": 0.9246854643087091
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 14,
+      "rule": [
+        "utility",
+        0.24,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.006550072654863672,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 731,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9988630120320732
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 15,
+      "rule": [
+        "utility",
+        0.32,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.002009969405276158,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 732,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9996511014228211
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 16,
+      "rule": [
+        "near",
+        0.005,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 17,
+      "rule": [
+        "near",
+        0.005,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 18,
+      "rule": [
+        "near",
+        0.005,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 19,
+      "rule": [
+        "near",
+        0.01,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 20,
+      "rule": [
+        "near",
+        0.01,
+        0.1
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 21,
+      "rule": [
+        "near",
+        0.01,
+        0.2
+      ],
+      "resolved": 266,
+      "pflops": 5.689577640643765,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.012380219142379332
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 22,
+      "rule": [
+        "near",
+        0.02,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 23,
+      "rule": [
+        "near",
+        0.02,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 24,
+      "rule": [
+        "near",
+        0.02,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.662805150953066,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.01702749563131555
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 25,
+      "rule": [
+        "near",
+        0.04,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 26,
+      "rule": [
+        "near",
+        0.04,
+        0.1
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 27,
+      "rule": [
+        "near",
+        0.04,
+        0.2
+      ],
+      "resolved": 264,
+      "pflops": 5.6348118104289515,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.021886692320433974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 28,
+      "rule": [
+        "near",
+        0.08,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 29,
+      "rule": [
+        "near",
+        0.08,
+        0.1
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 30,
+      "rule": [
+        "near",
+        0.08,
+        0.2
+      ],
+      "resolved": 263,
+      "pflops": 5.515478903244464,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.04260097852697763
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 31,
+      "rule": [
+        "ratio",
+        0.05,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 32,
+      "rule": [
+        "ratio",
+        0.05,
+        0.1
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 33,
+      "rule": [
+        "ratio",
+        0.05,
+        0.2
+      ],
+      "resolved": 266,
+      "pflops": 5.694251306559668,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.011568945406576369
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 34,
+      "rule": [
+        "ratio",
+        0.1,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 35,
+      "rule": [
+        "ratio",
+        0.1,
+        0.1
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 36,
+      "rule": [
+        "ratio",
+        0.1,
+        0.2
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 37,
+      "rule": [
+        "ratio",
+        0.2,
+        0.0
+      ],
+      "resolved": 261,
+      "pflops": 5.603676510920287,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 6,
+      "both": -0.002728512960436562,
+      "saving": 0.02729128289285557
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 38,
+      "rule": [
+        "ratio",
+        0.2,
+        0.1
+      ],
+      "resolved": 261,
+      "pflops": 5.603676510920287,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 6,
+      "both": -0.002728512960436562,
+      "saving": 0.02729128289285557
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 39,
+      "rule": [
+        "ratio",
+        0.2,
+        0.2
+      ],
+      "resolved": 261,
+      "pflops": 5.603676510920287,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 6,
+      "both": -0.002728512960436562,
+      "saving": 0.02729128289285557
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 40,
+      "rule": [
+        "protected",
+        0.001,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.752589218914823,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.0014424158370862142
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 41,
+      "rule": [
+        "protected",
+        0.001,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.76666804489388,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0010014434274119787,
+      "saving": -0.0010014434274119787
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 42,
+      "rule": [
+        "protected",
+        0.005,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.72881344247836,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005569510781033906
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 43,
+      "rule": [
+        "protected",
+        0.005,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.7683537965465845,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0012940629824965968,
+      "saving": -0.0012940629824965968
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 44,
+      "rule": [
+        "protected",
+        0.01,
+        1.5
+      ],
+      "resolved": 264,
+      "pflops": 5.7278710918200355,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005733087800181585
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 45,
+      "rule": [
+        "protected",
+        0.01,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.7683537965465845,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": -0.0012940629824965968,
+      "saving": -0.0012940629824965968
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 46,
+      "rule": [
+        "protected",
+        0.02,
+        1.5
+      ],
+      "resolved": 265,
+      "pflops": 5.680492003574642,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 3,
+      "lost": 1,
+      "both": 0.002728512960436562,
+      "saving": 0.013957340584058687
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 47,
+      "rule": [
+        "protected",
+        0.02,
+        2.0
+      ],
+      "resolved": 264,
+      "pflops": 5.72881344247836,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 1,
+      "lost": 0,
+      "both": 0.001364256480218281,
+      "saving": 0.005569510781033906
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 48,
+      "rule": [
+        "kappa",
+        0.05,
+        0.0
+      ],
+      "resolved": 0,
+      "pflops": 0.0012147273485704553,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 733,
+      "gained": 0,
+      "lost": 263,
+      "both": -0.3587994542974079,
+      "saving": 0.999789142738957
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 49,
+      "rule": [
+        "kappa",
+        0.1,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.002009969405276158,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 732,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9996511014228211
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 50,
+      "rule": [
+        "kappa",
+        0.15,
+        0.0
+      ],
+      "resolved": 1,
+      "pflops": 0.006550072654863672,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 731,
+      "gained": 0,
+      "lost": 262,
+      "both": -0.35743519781718963,
+      "saving": 0.9988630120320732
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 51,
+      "rule": [
+        "kappa",
+        0.2,
+        0.0
+      ],
+      "resolved": 9,
+      "pflops": 0.16261898404111244,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 639,
+      "gained": 3,
+      "lost": 257,
+      "both": -0.34652114597544337,
+      "saving": 0.9717719423960967
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 52,
+      "rule": [
+        "kappa",
+        0.25,
+        0.0
+      ],
+      "resolved": 59,
+      "pflops": 0.7953244565144851,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 326,
+      "gained": 10,
+      "lost": 214,
+      "both": -0.2783083219645293,
+      "saving": 0.8619443805736227
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 53,
+      "rule": [
+        "kappa",
+        0.3,
+        0.0
+      ],
+      "resolved": 128,
+      "pflops": 1.5402800286720122,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 31,
+      "gained": 18,
+      "lost": 153,
+      "both": -0.18417462482946795,
+      "saving": 0.7326319947706522
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 54,
+      "rule": [
+        "kappa",
+        0.35,
+        0.0
+      ],
+      "resolved": 204,
+      "pflops": 3.0350134382873537,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 17,
+      "lost": 76,
+      "both": -0.08049113233287858,
+      "saving": 0.47317015494982584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 55,
+      "rule": [
+        "kappa",
+        0.4,
+        0.0
+      ],
+      "resolved": 232,
+      "pflops": 4.122834024178249,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 15,
+      "lost": 46,
+      "both": -0.04229195088676671,
+      "saving": 0.2843418804263739
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 56,
+      "rule": [
+        "kappa",
+        0.45,
+        0.0
+      ],
+      "resolved": 247,
+      "pflops": 4.737595572969456,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 14,
+      "lost": 30,
+      "both": -0.021828103683492497,
+      "saving": 0.1776290970802686
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 57,
+      "rule": [
+        "kappa",
+        0.5,
+        0.0
+      ],
+      "resolved": 261,
+      "pflops": 4.980759352300656,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 12,
+      "lost": 14,
+      "both": -0.002728512960436562,
+      "saving": 0.13541974980991164
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 58,
+      "rule": [
+        "kappa",
+        0.55,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.219511681519805,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 11,
+      "lost": 11,
+      "both": 0.0,
+      "saving": 0.09397615980100858
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 59,
+      "rule": [
+        "kappa",
+        0.6,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.399947828002205,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 8,
+      "lost": 8,
+      "both": 0.0,
+      "saving": 0.06265532744699609
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 60,
+      "rule": [
+        "kappa",
+        0.65,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.543627015012128,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 7,
+      "lost": 7,
+      "both": 0.0,
+      "saving": 0.037714916022627845
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 61,
+      "rule": [
+        "kappa",
+        0.7,
+        0.0
+      ],
+      "resolved": 263,
+      "pflops": 5.601761647924595,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 6,
+      "lost": 6,
+      "both": 0.0,
+      "saving": 0.027623672516765105
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 62,
+      "rule": [
+        "kappa",
+        0.75,
+        0.0
+      ],
+      "resolved": 262,
+      "pflops": 5.625843290205527,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 5,
+      "both": -0.001364256480218281,
+      "saving": 0.023443484148776714
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 63,
+      "rule": [
+        "kappa",
+        0.8,
+        0.0
+      ],
+      "resolved": 264,
+      "pflops": 5.656822350749034,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 3,
+      "both": 0.001364256480218281,
+      "saving": 0.018066014164608974
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 64,
+      "rule": [
+        "kappa",
+        0.85,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.667478816868969,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 2,
+      "both": 0.002728512960436562,
+      "saving": 0.016216221895512584
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 65,
+      "rule": [
+        "kappa",
+        0.9,
+        0.0
+      ],
+      "resolved": 266,
+      "pflops": 5.680150244598251,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 4,
+      "lost": 1,
+      "both": 0.004092769440654843,
+      "saving": 0.014016664482366714
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 66,
+      "rule": [
+        "kappa",
+        0.95,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.700741644895698,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 3,
+      "lost": 1,
+      "both": 0.002728512960436562,
+      "saving": 0.010442326362074457
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 67,
+      "rule": [
+        "kappa",
+        0.99,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    },
+    {
+      "candidate": 0,
+      "cost_id": 2,
+      "rule_id": 68,
+      "rule": [
+        "kappa",
+        1.0,
+        0.0
+      ],
+      "resolved": 265,
+      "pflops": 5.706309006498625,
+      "unknown": 0,
+      "absent": 0,
+      "declines": 0,
+      "gained": 2,
+      "lost": 0,
+      "both": 0.002728512960436562,
+      "saving": 0.009475921332822407
+    }
+  ],
+  "producer": {
+    "model.py": "aa624161bdba6c9789f9f828c381b539945d903abf53f5a6599311a0e27ca2b7",
+    "repeat_model.py": "cc9ca3971495b1185ba77310833ec5b5d7e54f7a8abcfb828d44b43ee1c02154",
+    "cost_train.py": "b080dc4e088e86531c095442c8dff86f23a97334ee422caa2fa550c059c674b6",
+    "cost_model.py": "5fdd48a45bbedd3c2a1a12922f8f6da018a07dca2e8fa8b924d8b186698c5241",
+    "sources/previous_model.py": "ec88ca072ba05fdcff2bc6d51ea7811b9a52f58c56778bd411b2644e646e6a44",
+    "inputs/seed3.npz": "873f4f44ea12e530358a663e40a641b9fba595c890f33a2f934bf23936a5b021",
+    "prepare_seed3.py": "fc8cfee1983f77750da97e7128aaccf514ef5a372f90015bc36ad2d08fa70a59",
+    "inputs/practical.npz": "8e831e79b41cc56c2ad8357c473f6a2b2a23a2477d7e85c8bcd9bc830450704a",
+    "inputs/repeats.npz": "931d12fa6f213ff4988d1d5a1a78f00e29a64f0049d15252b49b6381bceecf8e"
+  }
+}

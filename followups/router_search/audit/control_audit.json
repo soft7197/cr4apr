@@ -1,0 +1,98 @@
+{
+  "verified": true,
+  "checked_folds": 4200,
+  "checked_policies": 725400,
+  "expected_policies": 725400,
+  "maximum_cost_difference": 0.0,
+  "producer_hashes_verified": true,
+  "archived_source_hash_uses": 330,
+  "repository_isolation_verified": true,
+  "feature_permutations_preserve_repositories": true,
+  "policy_scores_recomputed_from_recorded_costs": true,
+  "variants": {
+    "l2_only": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "l3_only": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "feature_anchor": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "probability_stop": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "multi_budget_stop": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "repeat_training": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "cost_weight": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "portfolio": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "portfolio_probability_stop": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "portfolio_anchor": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "original_component": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "original_multi_budget_stop": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "original_probability_stop": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    },
+    "original_cost_weight": {
+      "folds": 300,
+      "draws": 20,
+      "policies": 4200,
+      "repository_isolation": true
+    }
+  }
+}

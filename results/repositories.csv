@@ -1,0 +1,16 @@
+repo,bugs,source,cohort,ref_repairs
+django/django,219,Verified,original,107
+ansible/ansible,95,Pro,original,11
+internetarchive/openlibrary,86,Pro,original,6
+qutebrowser/qutebrowser,78,Pro,added,13
+sympy/sympy,75,Verified,original,36
+sphinx-doc/sphinx,42,Verified,original,19
+matplotlib/matplotlib,34,Verified,original,14
+scikit-learn/scikit-learn,32,Verified,original,20
+astropy/astropy,19,Verified,original,9
+pytest-dev/pytest,19,Verified,added,12
+pydata/xarray,18,Verified,original,11
+pylint-dev/pylint,9,Verified,added,3
+psf/requests,4,Verified,added,1
+mwaskom/seaborn,2,Verified,original,0
+pallets/flask,1,Verified,original,1

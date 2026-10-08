@@ -1,0 +1,65 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=360bp,paperheight=191bp,margin=0bp]{geometry}
+\usepackage{tikz,helvet}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\definecolor{green}{RGB}{218,254,229}
+\definecolor{palegreen}{RGB}{244,255,247}
+\definecolor{cyan}{RGB}{240,254,255}
+\definecolor{patchblue}{RGB}{99,102,241}
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,
+  every node/.style={font=\sffamily\fontsize{10}{11}\selectfont,inner sep=0pt},
+  process/.style={draw=black,line width=.7bp,rounded corners=3bp,
+    text width=134bp,minimum height=19bp,align=center},
+  flow/.style={-{Stealth[length=3.3bp,width=3.3bp]},line width=.7bp}]
+\begin{scope}[shift={(current page.north west)}]
+\node[font=\sffamily\fontsize{12}{13}\selectfont\bfseries] at (180,8)
+  {(a) Agentic scaffolds};
+\begin{scope}[shift={(0,-12)}]
+\node at (104,38) {Cumulative FLOPs};
+\draw[flow,line width=1bp] (12,62) -- (207,62);
+\foreach \px/\budget/\index in {42/1/1,103/2/2,164/{|B|}/{|B|}} {
+  \draw[densely dashed,line width=.6bp] (\px,52) -- (\px,62);
+  \node at (\px,47) {$\beta_{\budget}$};
+  \filldraw[fill=patchblue,draw=black,line width=.7bp] (\px,62) circle (3bp);
+  \node[font=\sffamily\fontsize{9.5}{10.5}\selectfont] at (\px,76) {patch at $\beta_{\budget}$};
+}
+\fill (190,62) circle (2.7bp);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont] at (192,86) {run end};
+\node[font=\sffamily\fontsize{9.5}{10.5}\selectfont] at (107,97)
+  {Charge min(run FLOPs, budget cap)};
+\node[process,fill=green] (a1) at (285,41) {Run to maximum budget};
+\node[process,fill=palegreen,minimum height=24bp] (a2) at (285,66)
+  {Select the latest patch\\available at each boundary};
+\node[process,fill=cyan] (a3) at (285,93) {Verify selected patch};
+\draw[flow] (a1.south) -- (a2.north);
+\draw[flow] (a2.south) -- (a3.north);
+\draw[gray!50,line width=.5bp] (8,107) -- (352,107);
+\end{scope}
+\node[font=\sffamily\fontsize{12}{13}\selectfont\bfseries] at (180,107)
+  {(b) Procedural scaffolds};
+\begin{scope}[shift={(0,-24)}]
+\foreach \px/\index in {30/1,73/2,116/3,185/{n_{|B|}}} {
+  \node[draw,rounded corners=2bp,line width=.7bp,minimum width=36bp,
+    minimum height=16bp,inner xsep=3bp] at (\px,153) {patch$_{\index}$};
+}
+\node at (149,153) {$\cdots$};
+\draw[line width=.6bp] (12,164) -- (12,167) -- (48,167) -- (48,164);
+\node[font=\sffamily\fontsize{9.5}{10.5}\selectfont] at (89,168) {$\beta_1$: first $n_1$};
+\draw[line width=.6bp] (12,177) -- (12,180) -- (134,180) -- (134,177);
+\node[font=\sffamily\fontsize{9.5}{10.5}\selectfont] at (173,181) {$\beta_2$: first $n_2$};
+\draw[line width=.6bp] (12,192) -- (12,195) -- (203,195) -- (203,192);
+\node at (107,205) {$\beta_{|B|}$: first $n_{|B|}$};
+\node[process,fill=green] (b1) at (285,153) {Generate patches};
+\node[process,fill=palegreen,minimum height=24bp] (b2) at (285,178)
+  {Select one patch per prefix\\Charge cumulative FLOPs};
+\node[process,fill=cyan] (b3) at (285,205) {Verify selected patch};
+\draw[flow] (b1.south) -- (b2.north);
+\draw[flow] (b2.south) -- (b3.north);
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\null
+\end{document}

@@ -1,0 +1,57 @@
+{
+ "policy": "lowest_cost",
+ "n_selected": 4,
+ "rows": [
+  {
+   "cell": "acr-qwen38@L3",
+   "label": "\\textsc{AutoCodeRover}+Qwen3.8-27B @ $\\beta_3$",
+   "bugs": 587,
+   "repaired": 220,
+   "ref_would": 220,
+   "pflops": 5.6752389902322,
+   "ref_pflops": 5.6752389902322,
+   "saved_per_bug_of_pool": 0.0,
+   "hopeless_share": 0.5008517887563884
+  },
+  {
+   "cell": "agentless-qwen38@L1",
+   "label": "\\textsc{Agentless}+Qwen3.8-27B @ $\\beta_1$",
+   "bugs": 122,
+   "repaired": 36,
+   "ref_would": 34,
+   "pflops": 2.2344926563906555,
+   "ref_pflops": 6.62212493714909,
+   "saved_per_bug_of_pool": 0.7302744041644326,
+   "hopeless_share": 0.5901639344262295
+  },
+  {
+   "cell": "agentless-qwen38@L2",
+   "label": "\\textsc{Agentless}+Qwen3.8-27B @ $\\beta_2$",
+   "bugs": 14,
+   "repaired": 3,
+   "ref_would": 4,
+   "pflops": 3.569794449847369,
+   "ref_pflops": 4.343780597645898,
+   "saved_per_bug_of_pool": 0.014782818648266563,
+   "hopeless_share": 0.5714285714285714
+  },
+  {
+   "cell": "acr-qwen38@L2",
+   "label": "\\textsc{AutoCodeRover}+Qwen3.8-27B @ $\\beta_2$",
+   "bugs": 10,
+   "repaired": 5,
+   "ref_would": 5,
+   "pflops": 1.746195804276736,
+   "ref_pflops": 2.2661384881833984,
+   "saved_per_bug_of_pool": 0.0070933517586174956,
+   "hopeless_share": 0.4
+  }
+ ],
+ "total": {
+  "bugs": 733,
+  "repaired": 264,
+  "ref_would": 263,
+  "pflops": 5.009962983401219,
+  "ref_pflops": 5.760898830623966
+ }
+}

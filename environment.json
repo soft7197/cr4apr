@@ -1,0 +1,16 @@
+{
+  "python": "3.11.15",
+  "platform": "Linux-6.17.0-35-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0",
+    "torch": "2.11.0",
+    "matplotlib": "3.11.1",
+    "pyarrow": "24.0.0",
+    "PyYAML": "6.0.3",
+    "pytest": "9.1.1",
+    "ruff": "0.15.20"
+  }
+}

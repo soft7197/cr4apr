@@ -1,0 +1,29 @@
+{
+  "nested_preserve": {
+    "repairs": 260,
+    "mean_pflops": 4.77880456739947,
+    "relative_fixed_cost_saving": 0.1704758740083837,
+    "changed_from_A": 77,
+    "gain_over_A": 5,
+    "loss_from_A": 9,
+    "new_selector_uses": 77
+  },
+  "nested_one_se": {
+    "repairs": 263,
+    "mean_pflops": 4.961406488882002,
+    "relative_fixed_cost_saving": 0.13877909771509922,
+    "changed_from_A": 10,
+    "gain_over_A": 1,
+    "loss_from_A": 2,
+    "new_selector_uses": 10
+  },
+  "nested_blend": {
+    "repairs": 249,
+    "mean_pflops": 4.478513569913006,
+    "relative_fixed_cost_saving": 0.22260159367736443,
+    "changed_from_A": 134,
+    "gain_over_A": 3,
+    "loss_from_A": 18,
+    "new_selector_uses": 38
+  }
+}
