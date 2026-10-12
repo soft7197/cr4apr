@@ -1,4 +1,4 @@
-"""Score a feature record with the saved v19 router fits."""
+"""Score a feature record with the fitted router."""
 
 from __future__ import annotations
 

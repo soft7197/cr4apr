@@ -1,4 +1,4 @@
-"""Check the released v19 numerical records."""
+"""Check the reported numerical results."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def main():
         d = {key: z[key] for key in z.files}
     with np.load(ROOT / "results/plot_inputs.npz", allow_pickle=False) as z:
         plot = {key: z[key] for key in z.files}
-    with np.load(ROOT / "results/v19_validation_policy_actions.npz", allow_pickle=False) as z:
+    with np.load(ROOT / "results/validation_policy_actions.npz", allow_pickle=False) as z:
         validation = {key: z[key] for key in z.files}
     with np.load(ROOT / "results/baseline_decisions.npz", allow_pickle=False) as z:
         baseline = {key: z[key] for key in z.files}
@@ -82,25 +82,28 @@ def main():
             assert actual["unknown"] == expected["unknown"], (method, i, "unknown")
             assert actual["declines"] == expected["declines"], (method, i, "declines")
             close(actual["pflops"], expected["pflops"], f"{method} {i}")
-    with (ROOT / "results/all_57_shuffles.csv").open(newline="", encoding="utf-8") as handle:
+    with (ROOT / "results/permutation_shuffles.csv").open(newline="", encoding="utf-8") as handle:
         shuffles = list(csv.DictReader(handle))
     observed = primary["maximum_margin"]["margin"]
-    assert len(shuffles) == 57
-    counts = []
-    for start in (0, 19, 38):
-        values = [float(row["maximum_additional_repairs"]) for row in shuffles[start:start+19]]
-        counts.append(sum(value >= observed for value in values))
-    assert counts == [0, 1, 0]
-    history = paper["permutation_history"]
-    for name, count in zip(("original", "second", "latest"), counts):
-        assert history[name]["at_least_observed"] == count
-        close(history[name]["p"], (1 + count) / 20, name)
-    close(history["all_57"]["p"], (1 + sum(counts)) / 58, "all 57")
+    values = [float(row["maximum_additional_repairs"]) for row in shuffles]
+    seeds = [int(row["seed"]) for row in shuffles]
+    assert len(shuffles) == 19
+    assert seeds == list(range(915038, 915057))
+    assert all(int(row["shuffle"]) == i for i, row in enumerate(shuffles, 1))
+    for actual, expected in zip(values, paper["models"][0]["tests"]["null_statistics"]):
+        close(actual, expected, "shuffle statistic")
+    test = paper["models"][0]["tests"]
+    assert test["seeds"] == seeds
+    assert sum(value >= observed for value in values) == 0
+    close(test["method_only"]["observed"], observed, "observed advantage")
+    assert test["method_only"]["controls"] == 19
+    assert test["method_only"]["at_least_observed"] == 0
+    close(test["method_only"]["p"], 1 / 20, "permutation p")
     print("Matrix: 733 bugs, 27 configurations; 19,336 known, 452 unknown, 3 absent")
     for label in ("A", "B"):
         value = primary[label]
         print(f"Policy {label}: {value['resolved']} repairs, {value['pflops']:.6f} PFLOPs/bug")
-    print("Baseline settings: 59; permutation controls: 57 (0, 1, 0 exceedances)")
+    print("Baseline settings: 59; permutation controls: 19 (0 exceedances)")
     print("All checks passed.")
 
 

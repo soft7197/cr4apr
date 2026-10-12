@@ -1,31 +1,31 @@
 # Route a new bug
 
-The command accepts a **prepared, pre-repair feature record**. It scores all 27 configurations before running a repair attempt. It does not read a verifier result.
+The router scores 27 configurations from a prepared bug feature record. It makes its choice before repair or verification.
 
 ```bash
 python router/route_new_bug.py examples/feature_input.json --policy A > decision.json
 ```
 
-The example is a real benchmark feature row. For a new bug, replace its values with features from that bug's issue and source at the exact base commit.
+The example is a complete input record. For a new bug, compute features from its issue and source at the exact base commit.
 
 ## Input JSON
 
-```json
+```text
 {
-  "bug_id": "optional-local-key",
-  "scalar": {"pub_has_code_example": 0, "...": 0},
-  "semantic": [0.0],
-  "feature_pflops": 0.0012
+  "bug_id": "my-bug",
+  "scalar": {all 78 named numeric fields},
+  "semantic": [4096 numeric values],
+  "feature_pflops": number
 }
 ```
 
-The short sketch shows the field types. Use [examples/feature_input.json](examples/feature_input.json) for a complete, runnable record.
+Use [examples/feature_input.json](examples/feature_input.json) for valid JSON and the exact scalar names.
 
 - `scalar`: all **78 named numeric descriptors** in the example, with no missing or extra names. Their order in JSON does not matter. They describe the issue, retrieved code, and retrieval. Compute them before a repair attempt. The trained fit selects 16 of them internally.
 - `semantic`: exactly **4,096 finite numbers**, ordered as 1,024 issue-embedding coordinates, 1,024 source-context coordinates, their coordinatewise difference, and their product. Use the frozen Qwen3-Embedding-0.6B encoder, last-token pooling, and L2 normalization. The recorded prompts begin `Instruct: Represent the software bug symptoms and the kind of code change required.\nQuery: ` for the issue and `Instruct: Represent the code structure and repair-relevant behavior of this source context.\nQuery: ` for code. Token caps are 384 and 640. The scalar and semantic features must use the same issue and base-commit source context.
 - `feature_pflops`: the embedding charge for this bug, in PFLOPs. The recorded approximation is `2 × 595776512 × (padded issue tokens + padded code tokens) / 10^15`.
 
-Source retrieval ranks Python files using issue terms and path cues, keeps up to eight files, and excludes symlinks and files above 1 MB. The scorer starts after this feature preparation. Supplying only raw issue text or a repository URL is insufficient. The released example and the 78 column names define the accepted interface.
+Source retrieval ranks Python files using issue terms and path cues. It keeps up to eight files and excludes symlinks and files above 1 MB. Raw issue text alone is not a valid input to this command.
 
 ## Choose a preference
 

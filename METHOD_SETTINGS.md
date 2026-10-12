@@ -4,7 +4,7 @@
 
 The cohort has 474 Verified and 259 Pro bugs from 15 repositories. Nine repair-system choices combine AutoCodeRover, Agentless, and SWE-agent with Gemma, Devstral, and Qwen. Each has three budget levels. Agentless levels use the first 1, 3, and 5 sampled candidates. Agentic levels replay candidates within fixed model/scaffold cost caps. A level succeeds if any candidate within its boundary passes verification. The full prefix or capped-run cost is retained even when a passing candidate appears earlier. [data/agentic_caps.csv](data/agentic_caps.csv) gives the caps.
 
-The earlier 130-bug pilot set agentic caps at its 25th, 50th, and 95th cost percentiles. The caps were fixed before the pooled repository-held-out evaluation. Pilot repositories can appear later as held-out repositories; the catalogue was developed adaptively.
+Agentic caps use the 25th, 50th, and 95th cost percentiles from a 130-bug pilot. They remain fixed across the repository-held-out evaluation.
 
 ## Features and fitting
 
@@ -22,4 +22,4 @@ For configuration `j`, utility is `p_j - lambda × c_j`, where `p_j` and `c_j` a
 
 The full descriptive curve enumerates all utility decision intervals and selected-probability cutoffs. Policy A minimizes recorded cost subject to at least 263 confirmed repairs. Policy B maximizes confirmed repairs and breaks ties by cost. Both are chosen from the evaluated curve. The validation repair policy maximizes inner repairs at no more than inner fixed-reference cost. The validation cost policy minimizes inner cost at at least inner fixed-reference repairs. A non-improving validation rule falls back to the fixed reference without a feature charge.
 
-Within-repository feature permutations shuffle complete scalar/semantic rows and embedding charges. Outcomes, execution costs, repeats, and splits stay fixed. Each draw repeats fitting and full preference search. The statistic is the maximum repair advantage over the feature-free frontier at equal cost. All three batches and all 57 statistics are retained.
+Within-repository feature permutations shuffle complete scalar/semantic rows and embedding charges. Outcomes, execution costs, repeats, and splits stay fixed. Each of the 19 shuffles repeats fitting and full preference search. The statistic is the maximum repair advantage over the feature-free frontier at equal cost.

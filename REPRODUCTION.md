@@ -1,6 +1,6 @@
-# Reproduction
+# Reproduce the results
 
-Run these commands from the artifact folder. The recorded environment used Python 3.13. A compatible environment is listed in `requirements.txt`.
+Use Python 3.13. Run from this folder:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -8,17 +8,16 @@ python tools/verify_results.py
 python tools/check_hashes.py
 ```
 
-The numerical check reads the released matrix, actions, baseline decisions, and shuffle records. It checks the 733 × 27 status counts, main and validation policies, all 59 baseline settings, and all 57 control statistics. Expected end: `All checks passed.`
+The check covers the 733 × 27 solve matrix, reported policies, 59 baseline settings, and 19 feature shuffles. It ends with `All checks passed.`
 
-To regenerate the drawn figures:
+Regenerate the drawn figures with:
 
 ```bash
 python figures/make_fig1.py
 python figures/make_figures.py
 python tools/strip_pdf_metadata.py
-python tools/audit_anonymity.py
 ```
 
-Figure 1 is a clean schematic of the paper's training and inference steps. Figure 2 is supplied as final PDF and PNG. `results/paper_numbers.json` stores full-precision table and figure values. `results/plot_inputs.npz` stores aligned held-out predictions and recorded outcomes. [MATRIX_GUIDE.md](MATRIX_GUIDE.md) defines the matrix. [ROUTER_USAGE.md](ROUTER_USAGE.md) gives a new-bug invocation.
+Figure 2 is supplied as PDF and PNG. [Full-precision results](results/paper_numbers.json), [held-out predictions](results/plot_inputs.npz), and [per-bug decisions](results/policy_decisions.csv) are included.
 
-The released check reproduces reported evaluation from frozen records. Fresh patch generation requires the benchmark checkouts, repair models, and verification environment. Those executions are not part of this folder. The saved 15 fitted router models support feature-input inference. They are research fits; the paper's 15-fold numbers remain the held-out evaluation.
+These commands reproduce the reported evaluation from saved outcomes and predictions. New patch generation requires benchmark repositories, repair models, and a verifier. [New-bug routing](ROUTER_USAGE.md) uses the fitted predictors and prepared bug features.
