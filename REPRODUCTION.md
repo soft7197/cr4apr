@@ -13,11 +13,10 @@ The check covers the 733 × 27 solve matrix, reported policies, 59 baseline sett
 Regenerate the drawn figures with:
 
 ```bash
-python figures/make_fig1.py
 python figures/make_figures.py
 python tools/strip_pdf_metadata.py
 ```
 
-Figure 2 is supplied as PDF and PNG. [Full-precision results](results/paper_numbers.json), [held-out predictions](results/plot_inputs.npz), and [per-bug decisions](results/policy_decisions.csv) are included.
+Figures 1 and 2 are supplied as PDF and PNG. [Full-precision results](results/paper_numbers.json), [held-out predictions](results/plot_inputs.npz), and [per-bug decisions](results/policy_decisions.csv) are included.
 
 These commands reproduce the reported evaluation from saved outcomes and predictions. New patch generation requires benchmark repositories, repair models, and a verifier. [New-bug routing](ROUTER_USAGE.md) uses the fitted predictors and prepared bug features.
