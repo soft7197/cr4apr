@@ -1,4 +1,3 @@
 __pycache__/
-.venv/
-retrain/folds/
-retrain/evidence/
+*.pyc
+decision.json

@@ -1,8 +1,8 @@
-"""Recompute the paper's main counts, costs, and permutation statistic."""
+"""Check the released v19 numerical records."""
 
 from __future__ import annotations
 
-import hashlib
+import csv
 import json
 from pathlib import Path
 
@@ -10,145 +10,97 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-RESULTS = ROOT / "results"
 
 
-def close(actual, expected, label):
-    if not np.isclose(actual, expected, rtol=0, atol=1e-6):
+def close(actual, expected, label, atol=1e-8):
+    if not np.isclose(actual, expected, rtol=0, atol=atol):
         raise AssertionError(f"{label}: {actual} != {expected}")
 
 
-def main() -> None:
-    d = np.load(DATA / "frozen_input.npz")
-    z = np.load(RESULTS / "observed.npz")
-    observed = json.loads((RESULTS / "observed.json").read_text(encoding="utf-8"))
-    paper = json.loads((RESULTS / "paper_numbers.json").read_text(encoding="utf-8"))
-    baselines = json.loads((RESULTS / "related_baselines.json").read_text(encoding="utf-8"))
-    y, c, known, present = (d[key] for key in ("Y", "C", "known", "present"))
-    assert y.shape == c.shape == known.shape == present.shape == (733, 27)
-    assert int((known & present).sum()) == 19675
-    assert int((present & ~known).sum()) == 113
-    assert int((~present).sum()) == 3
+def score(d, actions, charges):
+    n = len(d["bugs"])
+    row = np.arange(n)
+    active = actions >= 0
+    selected = actions.clip(min=0)
+    known = d["known"][row, selected] & d["present"][row, selected]
+    return dict(
+        repairs=int((d["Y"][row, selected] * known * active).sum()),
+        unknown=int((active & ~known).sum()),
+        declines=int((~active).sum()),
+        pflops=float((d["C"][row, selected] * active + charges).mean()),
+    )
+
+
+def compare(actual, expected, label):
+    for key in ("repairs", "unknown", "declines"):
+        target = expected["resolved" if key == "repairs" else key]
+        assert actual[key] == target, (label, key, actual[key], target)
+    close(actual["pflops"], expected["pflops"], label)
+
+
+def main():
+    with np.load(ROOT / "data/frozen_input.npz", allow_pickle=False) as z:
+        d = {key: z[key] for key in z.files}
+    with np.load(ROOT / "results/plot_inputs.npz", allow_pickle=False) as z:
+        plot = {key: z[key] for key in z.files}
+    with np.load(ROOT / "results/v19_validation_policy_actions.npz", allow_pickle=False) as z:
+        validation = {key: z[key] for key in z.files}
+    with np.load(ROOT / "results/baseline_decisions.npz", allow_pickle=False) as z:
+        baseline = {key: z[key] for key in z.files}
+    paper = json.loads((ROOT / "results/paper_numbers.json").read_text(encoding="utf-8"))
+    assert d["Y"].shape == (733, 27)
+    assert int((d["known"] & d["present"]).sum()) == 19336
+    assert int((~d["known"] & d["present"]).sum()) == 452
+    assert int((~d["present"]).sum()) == 3
+    assert np.array_equal(d["bugs"], plot["bugs"])
+    assert np.array_equal(d["bugs"], validation["bugs"])
     assert len(set(d["repo"])) == 15
-    assert len(observed["curves"]) == 207
-    assert z["all_actions"].shape == (207, 733)
-    cells = [str(cell) for cell in d["cells"]]
-
-    folds = sorted((RESULTS / "folds").glob("[0-9][0-9].json"))
-    assert len(folds) == 15
-    all_held = []
-    for path in folds:
-        fold = json.loads(path.read_text(encoding="utf-8"))
-        train, held = np.asarray(fold["train"]), np.asarray(fold["held"])
-        assert len(train) + len(held) == 733
-        assert set(d["repo"][held]) == {fold["repo"]}
-        assert fold["repo"] not in set(d["repo"][train])
-        all_held.extend(held.tolist())
-    assert sorted(all_held) == list(range(733))
-
-    source = json.loads(folds[0].read_text(encoding="utf-8"))["producer"]
-    source_differences = []
-    for relative, expected in source.items():
-        actual = hashlib.sha256((ROOT / "retrain" / relative).read_bytes()).hexdigest()
-        if actual != expected:
-            source_differences.append(relative)
-    assert source_differences == ["cost_model.py"], source_differences
-
-    def score(actions, routed):
-        actions = np.asarray(actions, dtype=int)
-        active = actions >= 0
-        row = np.arange(733)
-        idx = np.maximum(actions, 0)
-        success = y[row, idx] * active
-        fee = d["charge"] if routed else 0.0
-        cost = c[row, idx] * active + fee
-        ref = cells.index("acr-qwen38@L3")
-        return dict(resolved=int(success.sum()), pflops=float(cost.mean()),
-                    gained=int(((success == 1) & (y[:, ref] == 0)).sum()),
-                    lost=int(((success == 0) & (y[:, ref] == 1)).sum()),
-                    unknown=int((active & ~known[row, idx]).sum()),
-                    absent=int((active & ~present[row, idx]).sum()),
-                    declines=int((~active).sum()))
-
-    ref = cells.index("acr-qwen38@L3")
-    fixed = score(np.full(733, ref), False)
-    assert fixed["resolved"] == 263
-    close(fixed["pflops"], paper["reference"]["pflops"], "fixed cost")
-
-    for j, record in enumerate(paper["matrix"]):
-        assert record["cell"] == cells[j]
-        mask = known[:, j] & present[:, j]
-        assert record["seen"] == int(mask.sum())
-        assert record["repairs"] == int(y[mask, j].sum())
-        close(float(c[mask, j].mean()), record["pflops"], f"{cells[j]} cost")
-
-    rules_per_cost = max(point["rule_id"] for point in observed["curves"]) + 1
-    actions = {
-        "repair_first": z["actions"][0],
-        "cost_first": z["actions"][1],
-        "ten_percent": z["actions"][2],
-    }
-    for key in ("lowest_cost", "best"):
-        point = observed[key]
-        assert point["candidate"] == 0
-        actions[key] = z["all_actions"][point["cost_id"] * rules_per_cost + point["rule_id"]]
-    for key, chosen in actions.items():
-        actual = score(chosen, True)
-        expected = observed[key]
-        for field in ("resolved", "gained", "lost", "unknown", "absent", "declines"):
-            assert actual[field] == expected[field], (key, field, actual[field], expected[field])
-        close(actual["pflops"], expected["pflops"], f"{key} cost")
-
-    count = 733
-    fixed_repairs = np.asarray([733 * record["repairs"] / record["seen"] for record in paper["matrix"]])
-    fixed_costs = np.asarray([record["pflops"] for record in paper["matrix"]])
-
-    def frontier(budget):
-        best = max((float(fixed_repairs[j]) for j in range(27) if fixed_costs[j] <= budget), default=0.0)
-        best = max(best, float(np.max(np.minimum(1, budget / fixed_costs) * fixed_repairs)))
-        for j in range(27):
-            for k in range(27):
-                if fixed_costs[j] < budget < fixed_costs[k]:
-                    weight = (fixed_costs[k] - budget) / (fixed_costs[k] - fixed_costs[j])
-                    best = max(best, weight * fixed_repairs[j] + (1 - weight) * fixed_repairs[k])
-        return best
-
-    policy_a = observed["lowest_cost"]
-    close(frontier(policy_a["pflops"]), 244.62267363556987, "mixture at A")
-
-    def best_margin(record):
-        return max(point["resolved"] - frontier(point["pflops"])
-                   for point in record["curves"] if point["unknown"] == 0 and point["absent"] == 0)
-
-    observed_margin = best_margin(observed)
-    null_margins = [best_margin(json.loads(path.read_text(encoding="utf-8")))
-                    for path in sorted(RESULTS.glob("seed1_null_*.json"))]
-    assert len(null_margins) == 19
-    close(observed_margin, paper["null"]["margin"]["observed"], "observed margin")
-    close(max(null_margins), paper["null"]["margin"]["null_max"], "max null margin")
-    p = (1 + sum(value >= observed_margin for value in null_margins)) / 20
-    close(p, paper["null"]["margin"]["p"], "permutation p")
-
-    expected_baselines = {"triage": (254, 5.450679668041454),
-                          "routellm": (263, 5.748),
-                          "irtrouter": (188, 5.228),
-                          "frugalgpt": (173, 99.566)}
-    for method, (repairs, cost) in expected_baselines.items():
-        sweep = baselines["methods"][method]
-        eligible = [row for row in sweep if row["pflops"] <= fixed["pflops"] + 1e-12]
-        selected = max(eligible or sweep, key=lambda row: (row["repairs"], -row["pflops"]))
-        assert selected["repairs"] == repairs, method
-        assert abs(selected["pflops"] - cost) < 0.001, method
-
-    print(f"Matrix: {count} bugs, 27 configurations, 19,675 known outcomes; 15 disjoint repository folds")
-    print(f"Fixed: {fixed['resolved']} repairs, {fixed['pflops']:.6f} PFLOPs/bug")
-    for key in ("repair_first", "cost_first", "ten_percent", "lowest_cost", "best"):
-        row = observed[key]
-        print(f"{key}: {row['resolved']} repairs, {row['pflops']:.6f} PFLOPs/bug")
-    print(f"Mixture at A: {frontier(policy_a['pflops']):.6f} expected repairs")
-    print(f"Permutation: observed margin {observed_margin:.6f}; max null {max(null_margins):.6f}; p={p:.3f}")
-    print("Source provenance: 8/9 recorded producer hashes match; see retrain/SOURCE_NOTE.md")
+    assert np.array_equal(d["Y"], plot["Y"])
+    assert np.array_equal(d["C"], plot["C"])
+    ref = list(d["cells"]).index("acr-qwen38@L3")
+    compare(score(d, np.full(733, ref), np.zeros(733)), paper["reference"], "reference")
+    primary = paper["models"][0]["primary"]
+    for label, key in (("A", "actions_A"), ("B", "actions_B"),
+                       ("matched_264", "actions_matched_264"),
+                       ("maximum_margin", "actions_maximum_margin")):
+        compare(score(d, plot[key], d["charge"]), primary[label], label)
+    compare(score(d, plot["actions_decline"], d["charge"]),
+            primary["decline_targets"]["0.1"], "10% decline")
+    selected = {row["policy"]: row for row in paper["models"][0]["training_selected"]}
+    for label, action, charge in (("training_repair", "repair_first", "feature_charge_repair_first"),
+                                  ("training_cost", "cost_first", "feature_charge_cost_first")):
+        compare(score(d, validation[action], validation[charge]), selected[label], label)
+    baseline_rows = paper["adapted_baselines"]["methods"]
+    row = np.arange(733)
+    for method, settings in baseline_rows.items():
+        for i, expected in enumerate(settings):
+            actions = baseline[method][i]
+            actual = score(d, actions, d["charge"])
+            if method == "frugalgpt":
+                actual["pflops"] = float((baseline["cascade_execution"][i] + d["charge"]).mean())
+            assert actual["repairs"] == expected["repairs"], (method, i, "repairs")
+            assert actual["unknown"] == expected["unknown"], (method, i, "unknown")
+            assert actual["declines"] == expected["declines"], (method, i, "declines")
+            close(actual["pflops"], expected["pflops"], f"{method} {i}")
+    with (ROOT / "results/all_57_shuffles.csv").open(newline="", encoding="utf-8") as handle:
+        shuffles = list(csv.DictReader(handle))
+    observed = primary["maximum_margin"]["margin"]
+    assert len(shuffles) == 57
+    counts = []
+    for start in (0, 19, 38):
+        values = [float(row["maximum_additional_repairs"]) for row in shuffles[start:start+19]]
+        counts.append(sum(value >= observed for value in values))
+    assert counts == [0, 1, 0]
+    history = paper["permutation_history"]
+    for name, count in zip(("original", "second", "latest"), counts):
+        assert history[name]["at_least_observed"] == count
+        close(history[name]["p"], (1 + count) / 20, name)
+    close(history["all_57"]["p"], (1 + sum(counts)) / 58, "all 57")
+    print("Matrix: 733 bugs, 27 configurations; 19,336 known, 452 unknown, 3 absent")
+    for label in ("A", "B"):
+        value = primary[label]
+        print(f"Policy {label}: {value['resolved']} repairs, {value['pflops']:.6f} PFLOPs/bug")
+    print("Baseline settings: 59; permutation controls: 57 (0, 1, 0 exceedances)")
     print("All checks passed.")
 
 

@@ -12,6 +12,10 @@ MANIFEST = ROOT / "CHECKSUMS.sha256"
 
 def main() -> None:
     rows = [line.split("  ", 1) for line in MANIFEST.read_text(encoding="utf-8").splitlines() if line]
+    listed = [relative for _, relative in rows]
+    actual_files = sorted(path.relative_to(ROOT).as_posix() for path in ROOT.rglob("*")
+                          if path.is_file() and path != MANIFEST and "__pycache__" not in path.parts)
+    assert sorted(listed) == actual_files, "Manifest differs from package files"
     for expected, relative in rows:
         path = ROOT / relative
         assert path.is_file(), f"Missing: {relative}"

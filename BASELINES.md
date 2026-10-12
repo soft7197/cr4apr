@@ -1,36 +1,29 @@
-# Baseline implementation choices
+# Baseline adaptations
 
-These are **strategy adaptations** on the released matrix. They are not full reruns of the original systems. Each uses the same 733 bugs, 15 held-out repository folds, seed-1 outcome target, and FLOP accounting. The settings below match `retrain/related_baselines.py` and `results/related_baselines.json`.
+These are strategy adaptations on the same 733 bugs and 27 recorded configurations. They are not reruns of the original systems. Every fit holds out one repository. Training success targets average available verified primary and repeated executions. Missing verdicts are masked. Configuration mean costs and cheapest-arm choices use outer-training data only. All policies pay the same feature charge as the proposed router.
 
-## Shared inputs and scoring
+## Shared feature processing
 
-- Success training excludes the held-out repository. Unknown outcomes are masked.
-- Triage uses issue and code descriptor columns with `pub_` or `code_` prefixes.
-- Other adaptations use 78 original scalars, 75 added descriptors, and 128 semantic coordinates. A fixed ±1 projection maps the 4,096-dimensional semantic vector to 128 coordinates. Its seed is 220922. It is not the router's fitted SVD.
-- Logistic models use median imputation, standardization, `C=0.1`, and at most 3,000 iterations.
-- Each baseline uses pooled configuration mean costs from all 733 bugs. This includes the held-out repository. The proposed router's cost predictor uses training repositories only. This difference limits architectural conclusions.
-- All baseline policies pay the embedding fee. Reported repair counts credit only known successful selected patches. Unknown selections still incur logged cost.
+Triage uses all 78 issue, code, and retrieval descriptors. The other adaptations use 281 inputs: 78 original descriptors, 75 additional descriptors, and a 128-coordinate signed random projection of the 4,096-coordinate semantic vector. Projection seed: 220922. This is a proxy for each source study's signals, not an identical input set. Logistic heads use training-only median imputation and standardization, `C=0.1`, and up to 3,000 iterations. Available repeated binary labels are weighted so each bug/configuration has equal total weight.
 
-## Adaptations and grids
+## Decisions and searches
 
-| Adaptation | Decision | Sweep |
+| Adaptation | Decision | Search |
 |---|---|---|
-| Triage-style | Fit three logistic repair classifiers. Choose Gemma, Devstral, or Qwen at fixed AutoCodeRover L3 by predicted success minus λ × pooled cost. | λ = 0, .002, .005, .01, .02, .04, .08, .16, .32, .64. |
-| RouteLLM-style | Fit one logistic classifier for the weak choice. Use `acr-gemma@L1` when its predicted success reaches a threshold. Otherwise use the fixed reference, `acr-qwen38@L3`. | Threshold 0 to 1 in steps of .05. |
-| FrugalGPT-style | Score all 27 configurations. Try them in pooled mean-cost order. Accept when predicted confidence reaches the threshold; charge each attempted cell. Skip unknown cells. | Threshold .05, .10, .15, .20, .25, .30, .40, .50, .70, 1.01. |
-| IRT-Router-style | Fit a shared 281 → 64 → 16 bug encoder with a skill vector and bias per configuration. Choose the largest predicted success minus λ × pooled cost. No decline. | λ = 0, .0005, .001, .0015, .002, .003, .004, .005, .0075, .01, .015, .02, .03, .04, .06, .08, .12, .16. |
+| Triage | Three logistic success heads for AutoCodeRover L3 with Gemma, Devstral, or Qwen. Choose the largest predicted success minus `lambda ×` training-mean cost. | `lambda`: 0, .002, .005, .01, .02, .04, .08, .16, .32, .64. |
+| RouteLLM | A logistic classifier predicts success of the cheapest training-mean configuration versus the fixed reference. Use the cheap configuration when its score reaches the threshold. | Threshold 0 to 1 in steps of .05. |
+| FrugalGPT | One logistic confidence head per configuration. Attempt configurations in training-mean cost order until confidence accepts or the catalogue ends. Charge every attempt separately. | Threshold .05, .10, .15, .20, .25, .30, .40, .50, .70, 1.01. |
+| IRT-Router | A `281 → 64 → 16` encoder with ReLU, dropout .2, and Tanh learns 27 skill vectors and biases. Choose the largest predicted success minus `lambda ×` training-mean cost. Always attempt one configuration. | `lambda`: 0, .0005, .001, .0015, .002, .003, .004, .005, .0075, .01, .015, .02, .03, .04, .06, .08, .12, .16. |
 
-The IRT encoder uses ReLU, dropout .2, and final tanh. AdamW uses learning rate .003 and weight decay .01 for 300 full-batch updates. The seed is 220922. Missing outcomes are masked in binary cross-entropy.
+IRT-Router uses masked binary cross-entropy and the mean verified success fraction, AdamW learning rate .003, weight decay .01, 300 epochs, and seed 220922. FrugalGPT's verifier outcomes do not control escalation. A missing cost record makes a setting unevaluable; it is never charged as zero. Its sequential charges can include several budget levels from one recorded trajectory.
 
-FrugalGPT's adaptation can charge several replay levels from one source trajectory as separate attempts. Its cost is specific to that protocol. It does not stop because the benchmark verifier says an earlier patch passed; its confidence rule controls escalation. It does not reproduce the original study's model profiles or query warm-up.
+## Displayed settings
 
-## Saved outcomes
+| Adaptation | Setting | Confirmed repairs | Unknown | PFLOPs/bug |
+|---|---:|---:|---:|---:|
+| Triage | `lambda=0` | 255 | 0 | 5.739103 |
+| RouteLLM | `threshold=.85` | 263 | 0 | 5.715659 |
+| IRT-Router | `lambda=.005` | 205 | 21 | 5.391341 |
+| FrugalGPT | `threshold=.30` | 134 | 10 | 52.845605 |
 
-| Adaptation | Repairs | PFLOPs/bug | Shown setting |
-|---|---:|---:|---|
-| Triage-style | 254 | 5.451 | Highest repair count within fixed-reference cost; lower cost breaks ties. |
-| RouteLLM-style | 263 | 5.748 | Same selection rule. |
-| IRT-Router-style | 188 | 5.228 | Same selection rule. One selected outcome is unknown. |
-| FrugalGPT-style | 173 | 99.566 | Highest repair count in its saved sweep. No setting is within fixed-reference cost. |
-
-The full settings and their counts, costs, declines, unknowns, and margins are in [results/baseline_sweeps.csv](results/baseline_sweeps.csv). The previous companion note named Agentless/Gemma L1 as RouteLLM's weak choice. The saved baseline code and JSON select `acr-gemma@L1`. This document follows the saved run.
+The first three settings maximize confirmed repairs within the fixed-reference cost, with lower cost breaking ties. No FrugalGPT setting meets that cost; its displayed row has the most confirmed repairs among settings without an absent selected cost record. Higher thresholds have up to 176 repairs, but each selects one absent cell. [results/baseline_sweeps.csv](results/baseline_sweeps.csv) gives all 59 settings. [results/baseline_decisions.npz](results/baseline_decisions.npz) and [results/baseline_forecasts.npz](results/baseline_forecasts.npz) give per-bug actions and scores.

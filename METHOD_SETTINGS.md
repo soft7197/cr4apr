@@ -1,64 +1,25 @@
 # Recorded method settings
 
-## Cohort and folds
+## Data and replay
 
-The baseline-test and gold-patch gate retained 475 of 500 Verified bugs and 265 of 266 Pro bugs. Available seed-1 runs cover 474 Verified and 259 Pro bugs. Their union has 733 bugs from 15 repositories. The original 623 and added 110 bugs are pooled. Each outer fold holds out one repository. This is not a separate sealed final test.
+The cohort has 474 Verified and 259 Pro bugs from 15 repositories. Nine repair-system choices combine AutoCodeRover, Agentless, and SWE-agent with Gemma, Devstral, and Qwen. Each has three budget levels. Agentless levels use the first 1, 3, and 5 sampled candidates. Agentic levels replay candidates within fixed model/scaffold cost caps. A level succeeds if any candidate within its boundary passes verification. The full prefix or capped-run cost is retained even when a passing candidate appears earlier. [data/agentic_caps.csv](data/agentic_caps.csv) gives the caps.
 
-The catalogue has three scaffolds, three dense model tiers, and three budgets. The 27 columns use IDs such as `acr-qwen38@L3`. `acr` means AutoCodeRover. `agentless` is procedural. `sweagent` is a full agent. Gemma is the inexpensive tier, Devstral the coding specialist, and Qwen3.8 the ceiling tier.
+The earlier 130-bug pilot set agentic caps at its 25th, 50th, and 95th cost percentiles. The caps were fixed before the pooled repository-held-out evaluation. Pilot repositories can appear later as held-out repositories; the catalogue was developed adaptively.
 
-## Replay and verification
+## Features and fitting
 
-- Run each repair system once at its maximum budget. Reuse its recorded states for L1 and L2.
-- For agentic systems, select the latest patch at or before the cap. A terminal empty SWE-agent submission clears the patch. Charge the smaller of final-run FLOPs and the cap. An early end reuses its final state and full-run cost.
-- Agentless L1, L2, and L3 use prefixes of one, three, and five samples. Select the earliest unique modal normalized patch if it occurs at least twice. Otherwise select the first available patch. Charge cumulative prefix FLOPs.
-- Verify only the selected patch at each budget. A missing verdict is unknown. A larger budget can select another patch and reverse a success.
+The success and cost predictors receive the same 80 inputs: 16 training-selected scalars from 78 candidates and 64 training-only SVD coordinates from a 4,096-coordinate semantic vector. The scalar split averages about 13 issue/code and three retrieval signals; it varies by fold. Issue and source embeddings use the frozen Qwen3-Embedding-0.6B encoder. Its 1,024-coordinate issue and code vectors, their difference, and their elementwise product form the semantic vector. Retrieval uses issue terms and source at the base commit, with up to eight Python files. Scalar selection, imputation, normalization, and SVD are fitted inside each training subset. Standardized values are clipped to `[-8, 8]`.
 
-Agentic caps are PFLOPs:
+The ordered MIRT base has nine 80-dimensional skill vectors, nine first-budget intercepts, and 18 positive-increment parameters. L-BFGS runs up to 200 iterations. Three inner repository groups select bug or repository weighting and skill penalty from `.001, .01, .1, 1` by log loss. Targets average available verified primary and repeated outcomes.
 
-| Scaffold / model | L1 | L2 | L3 |
-|---|---:|---:|---:|
-| AutoCodeRover / Gemma | 0.475008 | 0.780777 | 3.034729 |
-| AutoCodeRover / Devstral | 1.206577 | 2.569298 | 8.847159 |
-| AutoCodeRover / Qwen | 1.607345 | 3.044735 | 16.531846 |
-| SWE-agent / Gemma | 5.191355 | 11.460753 | 29.472841 |
-| SWE-agent / Devstral | 14.468588 | 16.850780 | 25.325589 |
-| SWE-agent / Qwen | 16.212531 | 21.958700 | 38.572514 |
+The MLP maps `80 → 16 or 32 → 16` with Tanh and dropout .1. Nine sets of three learned skill vectors correct the first-budget logit and the two later positive increments. The base is frozen during correction fitting. The correction penalty is `.1` or `1` times mean squared logit change. AdamW uses learning rate .003, weight decay .01, gradient clip 5, and up to 200 epochs. Inner checks run every ten epochs, with four-check patience and `1e-6` improvement tolerance. Outer refits use the median selected inner epoch. Seeds are `1509 + 10 × fold + inner group`.
 
-An earlier 130-bug pilot set these caps at cost percentiles 25, 50, and 95. The caps stay fixed across the later pooled folds. Pilot repositories can occur in a later held-out fold.
-The full-precision values are in [data/agentic_caps.csv](data/agentic_caps.csv).
+The cost predictor fits one 64-tree ExtraTrees regressor for all 27 costs. It uses maximum depth 5, minimum leaf 10, feature fraction .7, and seed 220922. The forecast is `.75 × tree + .25 × training mean`, floored at .02 PFLOPs.
 
-## Features
+## Routing and selection
 
-Issue terms retrieve Python files at the exact base commit. Files above one megabyte and symlinks are excluded. Retrieval ranks by a BM25-style lexical score with path bonuses. It selects up to eight files and matching line fragments.
+For configuration `j`, utility is `p_j - lambda × c_j`, where `p_j` and `c_j` are predicted repair probability and execution cost. Select the highest utility. Decline when that utility is nonpositive or its probability is below threshold `t`. Predicted costs decide; recorded costs score the held-out action. A declined bug still pays the feature charge.
 
-The success predictor starts with 78 scalar candidates: 69 static and nine retrieval signals. Within each training fold, a repository-stability score selects 16. A frozen 595,776,512-parameter encoder embeds the issue and retrieved code. Concatenation, difference, and product give 4,096 coordinates. Training-fold SVD reduces them to 64. The predictor receives 80 values.
+The full descriptive curve enumerates all utility decision intervals and selected-probability cutoffs. Policy A minimizes recorded cost subject to at least 263 confirmed repairs. Policy B maximizes confirmed repairs and breaks ties by cost. Both are chosen from the evaluated curve. The validation repair policy maximizes inner repairs at no more than inner fixed-reference cost. The validation cost policy minimizes inner cost at at least inner fixed-reference repairs. A non-improving validation rule falls back to the fixed reference without a feature charge.
 
-The cost predictor appends all 78 scalar candidates and 75 additional descriptors to those 80 values. It receives 233 coordinates. The selected 16 scalars occur again in the appended block. This duplication is in the saved implementation. Imputation, centering, scaling, SVD, and selection use training data only.
-
-## Success and cost models
-
-The success model uses seed-1 binary outcomes. Its shared bug encoder is 80 → 64 → 64 with ReLU, dropout .2, and final tanh. Separate gain and loss heads combine nine repair-system vectors with 27 budget adjustments. The reference head predicts success for the training reference. A configuration's probability combines the reference and its gain/loss probabilities.
-
-The training objective is decision regret plus .25 × classification and regularization loss. Utility is outcome minus .005 × cost in PFLOPs. Softmax temperature is .05. Only complete rows enter decision regret. AdamW uses learning rate .003, weight decay .01, and clipped gradient norm five. Inner repository folds select up to 100 epochs. The outer refit uses their median selected epoch count. The seed is `1509 + 10 × outer_fold + inner_group`; the outer refit uses inner group 3.
-
-The cost model has 64 extremely randomized trees, depth at most five, leaf size at least ten, and feature fraction .7. Its prediction is .75 × forest plus .25 × training configuration mean, floored at .02 PFLOPs. Three variants use seed-1 costs, available repeated costs, or a blend with outcome-conditioned means. Success probabilities stay fixed across these cost variants.
-
-Repair-model FLOPs use `2 × active parameters × logged tokens`. Parameter constants are 11,907,350,320 for Gemma, 23,572,403,200 for Devstral, and 26,895,998,464 for Qwen. Embedding FLOPs use twice 595,776,512 times padded issue and code tokens. The token limits are 384 and 640. Attention arithmetic, CPU work, and verification are outside this total.
-
-Seed-1 repair calls use sampling. Gemma records temperature 1, top-k 64, top-p .95. Qwen records temperature 1, top-k 20, top-p .95. Devstral records temperature .15. The call seeds derive from repair seed 1. Logged serving flags remain the execution source of truth.
-
-## Policy search and controls
-
-The saved search has 69 rules across five families. Three cost variants give **207 policies**. Let `p_j` and `c_j` be predicted repair probability and PFLOP cost. Let `r` be the training reference.
-
-| Family | Decision | Grid | Rules |
-|---|---|---|---:|
-| Utility | Maximize `p_j − λ c_j`; decline at a nonpositive maximum. | λ = 0, .001, .002, .005, .01, .02, .03, .04, .05, .06, .08, .10, .12, .16, .24, .32. | 16 |
-| Near maximum | Choose the cheapest `j` with `p_j ≥ max(p) − ε`; decline if `max(p) ≤ t`. | ε = .005, .01, .02, .04, .08; t = 0, .1, .2. | 15 |
-| Probability/cost ratio | Maximize `p_j / (1 + c_j)^γ`; decline if `max(p) ≤ t`. | γ = .05, .1, .2; t = 0, .1, .2. | 9 |
-| Protect reference repairs | Maximize `(1 − p_ref) gain_j − a p_ref loss_j − w(c_j − c_r)`. Reference score is zero. | w = .001, .005, .01, .02; a = 1.5, 2. | 8 |
-| Normalized utility | Maximize `κ p_j − (1 − κ)c_j / c̄_max`; decline at a nonpositive maximum. | κ = .05 to .95 in steps of .05, then .99 and 1. | 21 |
-
-The three predicted-cost variants use seed-1 costs, available repeated costs, and an outcome-conditioned blend. The full evaluated settings are in `results/observed.json`.
-
-Repair-first and cost-first policies are chosen inside training repositories. Policy A and B are selected from the evaluated curve. Each of 19 controls permutes full feature vectors within repositories. It refits the pipeline and repeats the same 207-policy search. The rank statistic is the largest repair margin above the feature-free mixture frontier.
+Within-repository feature permutations shuffle complete scalar/semantic rows and embedding charges. Outcomes, execution costs, repeats, and splits stay fixed. Each draw repeats fitting and full preference search. The statistic is the maximum repair advantage over the feature-free frontier at equal cost. All three batches and all 57 statistics are retained.
