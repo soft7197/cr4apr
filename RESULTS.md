@@ -1,28 +1,31 @@
 # Results and figures
 
-The fixed reference confirms 263 repairs at 5.761 PFLOPs per bug. Policy A confirms 263 at 4.834; Policy B confirms 269 at 5.263. The two policies save 16.09% and 8.64% of recorded cost. Each has one selected outcome without a conclusive verdict.
+Policy A matches the fixed reference's 263 repairs at 4.728 PFLOPs/bug. Policy B confirms 270 at 5.166. Each selects one inconclusive outcome. The oracle confirms 375 using known outcomes.
 
-## Adapted baselines
+Policy A repairs 234 Verified and 29 Pro bugs, declining 13. Policy B repairs 240 Verified and 30 Pro bugs, declining five. Against the reference, their repair-model token equivalents fall by 17.03% and 9.74%. [Per-benchmark values](results/paper_numbers.json) and [token values](results/token_equivalents.csv) are supplied.
 
-| Method | Confirmed repairs | PFLOPs/bug |
+| Adapted method | Confirmed repairs | PFLOPs/bug |
 |---|---:|---:|
-| Triage | 255 | 5.739 |
-| RouteLLM | 263 | 5.716 |
-| IRT-Router | 205 | 5.391 |
-| FrugalGPT | 134 | 52.846 |
+| Triage | 260 | 5.760 |
+| RouteLLM | 263 | 5.752 |
+| IRT-Router | 215 | 2.809 |
+| FrugalGPT | 239 | 5.500 |
 
-At A's and B's costs, the feature-free frontier gives 251.1 and 256.6 expected repairs. The router confirms 263 and 269. At 264 repairs, the MLP costs 4.936 PFLOPs per bug; the matched model without it costs 5.009. Using average training costs instead of per-bug forecasts raises the 263-repair cost from 4.834 to 5.082. A policy declining 77 bugs confirms 251 repairs at 4.126 PFLOPs per bug.
+These are each method's highest-repair setting within the reference cost. FrugalGPT reaches 257 repairs at 6.316 PFLOPs/bug beyond that limit. [All 354 settings](results/baseline_sweeps.csv) and [per-bug baseline actions](results/baseline_decisions.npz) are supplied.
 
-The largest equal-cost repair advantage is 23.845. None of the 19 feature shuffles reaches it; the largest shuffled advantage is 16.239. The permutation value is `(1 + 0) / (19 + 1) = 0.050`. This analysis is exploratory. [All 19 values](results/permutation_shuffles.csv) are included.
+At Policy A's cost, the feature-free frontier gives 249.6 expected repairs; at Policy B's cost, it gives 255.3. At 263 repairs, removing the MLP raises cost from 4.728 to 4.875 PFLOPs/bug. Replacing per-bug cost forecasts with configuration means raises it to 4.913. [Restricted-space targets](results/configuration_targets.csv), [component results](results/component_savings.csv), and [predictor scores](results/predictor_comparison.csv) give the comparisons.
 
-## Figures
+The highlighted decline setting skips 90 bugs and confirms 256 repairs at 4.470 PFLOPs/bug. It saves 14.09% against attempting every selected configuration. At the same expected cost, random skipping gives 231.9 expected repairs. [Decline-curve data](figures/data/selective_decline.csv) are supplied.
 
-| Figure | PDF | PNG |
+Matched features reach 270 repairs within the reference cost. Across 199 within-repository shuffles, the median is 259 and the maximum is 268. None reaches 270 (`p = 0.005`). This conditional analysis keeps the fixed feature list. [All shuffle results](results/permutation_shuffles.csv) are supplied.
+
+| Figure | Image | Data |
 |---|---|---|
-| Training and inference | [PDF](figures/fig1-architecture.pdf) | [PNG](figures/fig1-architecture.png) |
-| Budget replay | [PDF](figures/fig2-replay.pdf) | [PNG](figures/fig2-replay.png) |
-| Operating curves | [PDF](figures/fig3-operating-curve.pdf) | [PNG](figures/fig3-operating-curve.png) |
-| Equal-cost margin | [PDF](figures/fig4-margin-by-budget.pdf) | [PNG](figures/fig4-margin-by-budget.png) |
-| Feature shuffles | [PDF](figures/fig5-permutation-null.pdf) | [PNG](figures/fig5-permutation-null.png) |
+| 1. Training and routing | [PNG](figures/fig1-architecture.png) | Diagram |
+| 2. Budget replay | [PNG](figures/fig2-replay.png) | Diagram |
+| 3. Repair-cost curves | [PNG](figures/fig3-operating-curve.png) | [CSV](figures/data/repair_cost_curves.csv) |
+| 4. Selective decline | [PNG](figures/fig4-selective-decline.png) | [CSV](figures/data/selective_decline.csv) |
+| 5. Feature shuffles | [PNG](figures/fig5-permutation-null.png) | [CSV](figures/data/feature_shuffles.csv) |
+| 6. Cost prediction | [PNG](figures/fig6-component-savings.png) | [CSV](figures/data/component_savings.csv) |
 
-[Per-bug actions](results/policy_decisions.csv), [all operating points](results/router_curve.csv), [all baseline settings](results/baseline_sweeps.csv), and [full-precision values](results/paper_numbers.json) are available separately.
+PDF copies are in [figures](figures/). [Policy actions](results/policy_decisions.csv), [fixed configurations](results/fixed_cells.csv), and [full-precision results](results/paper_numbers.json) provide the detailed values.

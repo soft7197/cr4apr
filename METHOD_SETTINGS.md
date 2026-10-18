@@ -1,25 +1,27 @@
-# Recorded method settings
+# Method settings
 
-## Data and replay
+## Outcomes and cost
 
-The cohort has 474 Verified and 259 Pro bugs from 15 repositories. Nine repair-system choices combine AutoCodeRover, Agentless, and SWE-agent with Gemma, Devstral, and Qwen. Each has three budget levels. Agentless levels use the first 1, 3, and 5 sampled candidates. Agentic levels replay candidates within fixed model/scaffold cost caps. A level succeeds if any candidate within its boundary passes verification. The full prefix or capped-run cost is retained even when a passing candidate appears earlier. [data/agentic_caps.csv](data/agentic_caps.csv) gives the caps.
+The cohort contains 474 SWE-bench Verified and 259 Pro bugs from 15 repositories. AutoCodeRover, Agentless, and SWE-agent each run with Gemma 4 12B, Devstral Small 2 24B, and Qwen3.8-27B at three budgets. [The solve matrix](data/solve_matrix.csv) records the 27 outcomes and costs for each bug.
 
-Agentic caps use the 25th, 50th, and 95th cost percentiles from a 130-bug pilot. They remain fixed across the repository-held-out evaluation.
+Agentless budgets use the first 1, 3, and 5 sampled patch candidates. Agentic budgets replay a recorded trajectory to fixed 25th, 50th, and 95th percentile cost caps set before evaluation. [The cap values](data/agentic_caps.csv) are in PFLOPs. A budget succeeds if any candidate within it passes verification. The full prefix or capped-run cost is charged, even after an earlier passing candidate.
 
-## Features and fitting
+Cost is `2 × active parameters × processed tokens / 10^15`. It includes repair inference and issue/code embeddings, including batch padding. It excludes test execution and CPU work. The embedding model has 595,776,512 active parameters. The fixed reference is `acr-qwen38@L3`.
 
-The success and cost predictors receive the same 80 inputs: 16 training-selected scalars from 78 candidates and 64 training-only SVD coordinates from a 4,096-coordinate semantic vector. The scalar split averages about 13 issue/code and three retrieval signals; it varies by fold. Issue and source embeddings use the frozen Qwen3-Embedding-0.6B encoder. Its 1,024-coordinate issue and code vectors, their difference, and their elementwise product form the semantic vector. Retrieval uses issue terms and source at the base commit, with up to eight Python files. Scalar selection, imputation, normalization, and SVD are fitted inside each training subset. Standardized values are clipped to `[-8, 8]`.
+Repair runs used a 96 GB RTX PRO 6000 Blackwell GPU and 256 GB of memory. vLLM served Gemma with NVFP4 and Devstral and Qwen with FP8. The SWE-bench harness verified patches in Docker. The main evaluation uses the first execution for each bug and repair system; up to two repeats contribute training labels.
 
-The ordered MIRT base has nine 80-dimensional skill vectors, nine first-budget intercepts, and 18 positive-increment parameters. L-BFGS runs up to 200 iterations. Three inner repository groups select bug or repository weighting and skill penalty from `.001, .01, .1, 1` by log loss. Targets average available verified primary and repeated outcomes.
+## Features and predictors
 
-The MLP maps `80 → 16 or 32 → 16` with Tanh and dropout .1. Nine sets of three learned skill vectors correct the first-budget logit and the two later positive increments. The base is frozen during correction fitting. The correction penalty is `.1` or `1` times mean squared logit change. AdamW uses learning rate .003, weight decay .01, gradient clip 5, and up to 200 epochs. Inner checks run every ten epochs, with four-check patience and `1e-6` improvement tolerance. Outer refits use the median selected inner epoch. Seeds are `1509 + 10 × fold + inner group`.
+The 80 inputs are 16 fixed scalar features and 64 SVD coordinates from a 4,096-coordinate issue/code embedding. [The scalar names and definitions](data/fixed_features.csv) are supplied. Retrieval takes up to eight Python files. Scaling and SVD fit only training repositories; standardized values are clipped to `[-8, 8]`.
 
-The cost predictor fits one 64-tree ExtraTrees regressor for all 27 costs. It uses maximum depth 5, minimum leaf 10, feature fraction .7, and seed 220922. The forecast is `.75 × tree + .25 × training mean`, floored at .02 PFLOPs.
+Leave-one-repository-out evaluation fits on 14 repositories and evaluates on the remaining one. Three intact repository groups select training settings within each fit. The ordered MIRT base has nine 80-dimensional skill vectors, nine first-budget intercepts, and 18 positive budget increments. L-BFGS runs at most 200 iterations; inner validation selects bug or repository weighting and skill penalty from `.001, .01, .1, 1`. Labels average available verified primary and repeated outcomes.
 
-## Routing and selection
+The correction MLP maps `80 → 16 or 32 → 16`, with Tanh and dropout `.1`. It adjusts the first-budget logit and later positive increments while the MIRT base is frozen. AdamW uses learning rate `.003`, weight decay `.01`, gradient clip `5`, and at most 200 epochs. Validation runs every ten epochs with four-check patience. The correction penalty is `.1` or `1` times mean squared logit change.
 
-For configuration `j`, utility is `p_j - lambda × c_j`, where `p_j` and `c_j` are predicted repair probability and execution cost. Select the highest utility. Decline when that utility is nonpositive or its probability is below threshold `t`. Predicted costs decide; recorded costs score the held-out action. A declined bug still pays the feature charge.
+The cost predictor fits 64 ExtraTrees per configuration, with depth 5, minimum leaf 10, and feature fraction `.7`. Its estimate is `.75 × tree + .25 × training mean`, floored at `.02` PFLOPs.
 
-The full descriptive curve enumerates all utility decision intervals and selected-probability cutoffs. Policy A minimizes recorded cost subject to at least 263 confirmed repairs. Policy B maximizes confirmed repairs and breaks ties by cost. Both are chosen from the evaluated curve. The validation repair policy maximizes inner repairs at no more than inner fixed-reference cost. The validation cost policy minimizes inner cost at at least inner fixed-reference repairs. A non-improving validation rule falls back to the fixed reference without a feature charge.
+## Selection
 
-Within-repository feature permutations shuffle complete scalar/semantic rows and embedding charges. Outcomes, execution costs, repeats, and splits stay fixed. Each of the 19 shuffles repeats fitting and full preference search. The statistic is the maximum repair advantage over the feature-free frontier at equal cost.
+The router scores each configuration with `k × success probability − (1 − k) × predicted cost / 38.5725142739674`. It declines if the highest score is nonpositive or its probability is below cutoff `t`. Predicted cost selects an action; recorded cost evaluates it. Embedding cost is paid even when declining.
+
+Policy A is the least-cost point on the evaluated curve with at least 263 repairs. Policy B is the highest-repair point, with cost breaking ties. Validation policies select `k` and `t` within training repositories. Feature shuffles reassign complete scalar and semantic rows within each repository, then refit and search with outcomes, costs, and splits fixed.

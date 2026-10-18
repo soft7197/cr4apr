@@ -1,49 +1,26 @@
 # Route a new bug
 
-The router scores 27 configurations from a prepared bug feature record. It makes its choice before repair or verification.
+Supply features from the issue and repository source at its exact base commit. The router scores all 27 configurations before running repair or verification.
 
 ```bash
 python router/route_new_bug.py examples/feature_input.json --policy A > decision.json
 ```
 
-The example is a complete input record. For a new bug, compute features from its issue and source at the exact base commit.
+The example shows the required JSON shape; its zero embedding is a placeholder. For a real bug, set:
 
-## Input JSON
+- `bug_id`: any string identifying the issue.
+- `scalar`: exactly the 16 named finite numbers in [data/fixed_features.csv](data/fixed_features.csv). Counts and indicators come from the issue and retrieved base-commit files. Retrieval values use the same ranked files.
+- `semantic`: exactly 4,096 finite numbers. Concatenate the 1,024-coordinate issue embedding, 1,024-coordinate code embedding, their difference, and their elementwise product. Use frozen Qwen3-Embedding-0.6B with last-token pooling and L2 normalization. The issue prompt begins `Instruct: Represent the software bug symptoms and the kind of code change required.\nQuery: `; the code prompt begins `Instruct: Represent the code structure and repair-relevant behavior of this source context.\nQuery: `. Token caps are 384 and 640.
+- `feature_pflops`: nonnegative embedding cost. Use `2 × 595776512 × (padded issue tokens + padded code tokens) / 10^15`.
 
-```text
-{
-  "bug_id": "my-bug",
-  "scalar": {all 78 named numeric fields},
-  "semantic": [4096 numeric values],
-  "feature_pflops": number
-}
-```
+Retrieve at most eight Python files from the base commit using issue terms, term frequency, inverse document frequency, and file-name matches. Exclude symlinks and files above 1 MB. Use the same context for scalar and semantic features. Raw issue text alone is not a valid input.
 
-Use [examples/feature_input.json](examples/feature_input.json) for valid JSON and the exact scalar names.
-
-- `scalar`: all **78 named numeric descriptors** in the example, with no missing or extra names. Their order in JSON does not matter. They describe the issue, retrieved code, and retrieval. Compute them before a repair attempt. The trained fit selects 16 of them internally.
-- `semantic`: exactly **4,096 finite numbers**, ordered as 1,024 issue-embedding coordinates, 1,024 source-context coordinates, their coordinatewise difference, and their product. Use the frozen Qwen3-Embedding-0.6B encoder, last-token pooling, and L2 normalization. The recorded prompts begin `Instruct: Represent the software bug symptoms and the kind of code change required.\nQuery: ` for the issue and `Instruct: Represent the code structure and repair-relevant behavior of this source context.\nQuery: ` for code. Token caps are 384 and 640. The scalar and semantic features must use the same issue and base-commit source context.
-- `feature_pflops`: the embedding charge for this bug, in PFLOPs. The recorded approximation is `2 × 595776512 × (padded issue tokens + padded code tokens) / 10^15`.
-
-Source retrieval ranks Python files using issue terms and path cues. It keeps up to eight files and excludes symlinks and files above 1 MB. Raw issue text alone is not a valid input to this command.
-
-## Choose a preference
-
-`--policy A` and `--policy B` use the paper's descriptive curve settings. A weights execution cost more; B favors the maximum observed repair count. These settings were selected using held-out outcomes and are **not independently validated deployment preferences**. A custom preference is explicit:
+`--policy A` uses the least-cost evaluated-curve setting retaining 263 repairs; `--policy B` uses the maximum-repair setting. These are descriptive study settings. For another preference, run:
 
 ```bash
 python router/route_new_bug.py my_bug.json --policy custom --lambda-cost 0.02 --threshold 0.25
 ```
 
-The default averages the predictions of the 15 saved repository-fold fits. `--fold 0` through `--fold 14` uses one fit for a diagnostic replay. This ensemble is an inference convenience; its new-bug performance was not measured in the paper.
+The command scores `predicted success − lambda_cost × predicted execution cost`. It declines if the best score is nonpositive or its probability is below the threshold. By default it averages the 15 saved repository-fold fits; `--fold 0` through `--fold 14` selects one fit. New-bug performance of the averaged fit was not measured in the study.
 
-## Output
-
-- `decision`: one `scaffold-model@L1/L2/L3` configuration or `decline`. `acr` means AutoCodeRover; `agentless` is the procedural scaffold; `sweagent` is the full agent. L1–L3 are increasing replay budgets.
-- `reason`: `attempt`, `nonpositive_utility`, or `below_probability_threshold`.
-- `selected_probability`: predicted availability of a passing candidate at the chosen budget. It is **not** a verified repair.
-- `selected_execution_pflops`: predicted charge for the selected attempt. A decline has zero execution charge.
-- `feature_pflops` and `predicted_total_pflops`: include feature preparation even for a decline. These are predictions, not measured execution or API prices.
-- `configurations`: all 27 success probabilities, predicted execution costs, and `probability - lambda_cost × cost` utilities. The highest utility is considered first; the threshold can still cause a decline.
-
-After an `attempt` decision, run that scaffold/model/budget and verify candidate patches. A confirmed pass is required to count a repair. A `decline` decision runs no repair configuration.
+The JSON output contains `decision` (`scaffold-model@L1/L2/L3` or `decline`), `reason`, predicted success probability, execution cost, feature cost, total cost, and scores for all 27 configurations. `acr` means AutoCodeRover; `agentless` and `sweagent` name the other scaffolds. L1–L3 are increasing budgets. A predicted probability is not a verified repair. For an `attempt`, run the selected configuration and verify its candidates. A `decline` runs no repair configuration but still pays feature cost.

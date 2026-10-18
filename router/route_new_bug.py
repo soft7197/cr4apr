@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -17,6 +18,9 @@ from ordered_model import OrderedMIRT
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data" / "frozen_input.npz"
 PAPER = HERE.parent / "results" / "paper_numbers.json"
+FEATURES = HERE.parent / "data" / "fixed_features.csv"
+with FEATURES.open(newline="", encoding="utf-8") as feature_file:
+    FIXED_NAMES = [row["name"] for row in csv.DictReader(feature_file)]
 
 
 def normalize(values, state):
@@ -26,8 +30,8 @@ def normalize(values, state):
 
 def read_input(path):
     record = json.loads(Path(path).read_text(encoding="utf-8"))
+    names = FIXED_NAMES
     with np.load(DATA, allow_pickle=False) as z:
-        names = [str(name) for name in z["columns"]]
         cells = [str(cell) for cell in z["cells"]]
     if set(record["scalar"]) != set(names):
         missing = sorted(set(names) - set(record["scalar"]))
@@ -48,7 +52,11 @@ def read_input(path):
 def predict_one(fold, scalar, semantic):
     state = torch.load(HERE / "models" / f"{fold:02d}.pt", map_location="cpu", weights_only=False)
     f = state["features"]
-    x_scalar = normalize(scalar, f["scalar_norm"])[:, f["selected"]]
+    assert scalar.shape[1] == len(f["selected"]) == len(f["names"]) == 16
+    assert list(f["names"]) == FIXED_NAMES
+    selected = f["selected"]
+    scalar_norm = {key: f["scalar_norm"][key][selected] for key in ("median", "mean", "scale")}
+    x_scalar = normalize(scalar, scalar_norm)
     x_semantic = normalize(semantic @ f["components"].T, f["text_norm"])
     x = np.column_stack((x_scalar, x_semantic)).astype(np.float32)
     base = OrderedMIRT()
@@ -84,7 +92,7 @@ def main():
     else:
         if args.lambda_cost is not None or args.threshold is not None:
             parser.error("--lambda-cost and --threshold require --policy custom")
-        setting = paper["models"][0]["primary"][args.policy]
+        setting = paper["policies"][args.policy]
         weight, threshold = setting["weight"], setting["threshold"]
     if not np.isfinite(weight) or weight < 0 or not np.isfinite(threshold) or not 0 <= threshold <= 1:
         parser.error("lambda-cost must be nonnegative; threshold must be in [0, 1]")

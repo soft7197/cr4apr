@@ -1,0 +1,17 @@
+﻿group,name,label,definition,index
+G1,pub_len_words,Issue word count,Issue word count,8
+G1,pub_n_code_blocks,Code-block count in issue,Code-block count in issue,9
+G1,pub_n_code_lines,Indented code-line count in issue,Indented code-line count in issue,10
+G1,pub_has_stack_trace,Stack-trace indicator,Stack-trace indicator,2
+G1,pub_has_steps_to_reproduce,Reproduction-step indicator,Reproduction-step indicator,3
+G1,pub_has_expected_vs_observed,Expected/observed-behavior indicator,Expected/observed-behavior indicator,1
+G1,code_raises_mean,Mean raise statements per retrieved file,Mean raise statements per retrieved file,70
+G1,code_imports_mean,Mean import statements per retrieved file,Mean import statements per retrieved file,45
+G1,code_functions_mean,Mean functions per retrieved file,Mean functions per retrieved file,42
+G1,code_asserts_mean,Mean assert statements per retrieved file,Mean assert statements per retrieved file,14
+G1,code_branches_mean,Mean branch constructs per retrieved file,Mean branch constructs per retrieved file,22
+G1,code_lines_mean,Mean lines per retrieved file,Mean lines per retrieved file,48
+G1,code_test_share,Proportion of retrieved files with test in the path,Proportion of retrieved files with test in the path,76
+G2,code_top_score,Highest file retrieval score,Highest file retrieval score,77
+G2,code_margin,Gap between highest and second-highest file scores,Gap between highest and second-highest file scores,53
+G2,code_query_terms,Number of distinct issue query terms,Number of distinct issue query terms,68

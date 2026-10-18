@@ -1,20 +1,18 @@
 # Solve matrix
 
-`data/solve_matrix.csv` has 19,791 rows: one row for each of 733 bugs and 27 configurations. `data/frozen_input.npz` stores the same primary outcomes as arrays. The row order is `bugs`; the column order is `cells`. `repo` identifies the held-out repository fold.
+[data/solve_matrix.csv](data/solve_matrix.csv) has one row for each of 733 bugs and 27 configurations: 19,791 rows. [data/frozen_input.npz](data/frozen_input.npz) stores the same outcomes and costs as arrays. `bugs` gives row order; `cells` gives column order. [data/fixed_features.csv](data/fixed_features.csv) names the 16 scalar inputs.
 
-| CSV field | Meaning |
+| Field | Meaning |
 |---|---|
-| `bug_id`, `repository`, `cohort` | Instance, repository, and Verified/Pro cohort. |
+| `bug_id`, `repository`, `cohort` | Benchmark instance, repository, and Verified or Pro source. |
 | `config` | Scaffold, model, and budget. `acr-qwen38@L3` is the fixed reference. |
 | `status` | `known`, `unknown`, or `absent`. |
-| `outcome` | `1` if at least one candidate within the budget passes verification; `0` for a known failure; blank otherwise. |
-| `cost_pflops` | Recorded execution cost at the budget boundary. |
-| `candidate_count` | Candidate patches within that boundary. |
-| `missing_candidate_verdicts` | Candidates without a conclusive verifier result. |
-| `passing_patch_sha256` | Hash of a passing candidate, when one exists. |
+| `outcome` | `1` when a candidate passes verification; `0` for a known failure; blank otherwise. |
+| `cost_pflops` | Recorded execution cost through the budget boundary. |
+| `candidate_count` | Candidate patches within the boundary. |
+| `missing_candidate_verdicts` | Candidates without a conclusive verdict. |
+| `passing_patch_sha256` | Hash of a passing candidate, when available. |
 
-There are 19,336 known outcomes, 452 present budgets with inconclusive outcomes, and three absent cells. Unknowns are excluded from fitting and are never counted as confirmed failures. A budget without a candidate is a known failure. A repair requires a confirmed passing candidate.
+There are 19,336 known outcomes, 452 present budgets with inconclusive outcomes, and three absent cells. Unknowns are masked during fitting and never counted as confirmed failures. A budget with no candidate is a known failure.
 
-Costs retain the full recorded prefix or capped run charge. They do not stop at the first passing candidate. Every router decision, including a decline, also pays its feature charge. The fixed reference has no router feature charge. These are FLOP estimates, not API invoices.
-
-`results/policy_decisions.csv` lists each selected configuration, status, repair, execution cost, feature cost, and total cost. The validation policies and the descriptive curve points have separate rows. `results/plot_inputs.npz` includes held-out success probabilities and predicted costs. `data/repeats.npz` contains available repeated executions used in training and sensitivity checks.
+Costs include the full recorded prefix or capped run, including incomplete procedural sample usage. They do not stop at the first passing candidate. [Per-bug decisions](results/policy_decisions.csv) give each policy's action, confirmed outcome, execution cost, feature charge, and total cost. The oracle rows use known outcomes and charge no feature extraction. These costs are FLOP estimates, not API prices.
