@@ -80,6 +80,7 @@ def main():
     parser.add_argument("--policy", choices=("A", "B", "custom"), default="A")
     parser.add_argument("--lambda-cost", type=float)
     parser.add_argument("--threshold", type=float)
+    parser.add_argument("--output", type=Path, help="Write UTF-8 JSON to this file")
     parser.add_argument("--fold", type=int, choices=range(15), metavar="0..14",
                         help="Use one saved fold; default averages all 15 fits")
     args = parser.parse_args()
@@ -126,7 +127,11 @@ def main():
             for k, cell in enumerate(cells)
         ],
     }
-    print(json.dumps(result, indent=2, allow_nan=False))
+    document = json.dumps(result, indent=2, allow_nan=False) + "\n"
+    if args.output is None:
+        print(document, end="")
+    else:
+        args.output.write_text(document, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,17 +1,17 @@
 # Bug-aware routing for repository repair
 
-We evaluate 27 scaffold, model, and budget configurations on 733 bugs from 15 repositories. A repair counts only when a candidate passes benchmark verification. Cost is mean PFLOPs per bug, including feature extraction.
+We evaluate 27 repair configurations on 733 bugs from 15 repositories. Each configuration combines a scaffold, model, and budget. A repair counts only when a patch passes benchmark verification. Cost is mean PFLOPs (quadrillions of estimated floating-point operations) per bug, including feature extraction.
 
-| Policy | Confirmed repairs | PFLOPs/bug | Cost saved |
+| Policy | Confirmed repairs | PFLOPs/bug | Cost saved vs. reference |
 |---|---:|---:|---:|
 | Fixed reference | 263 | 5.761 | 0% |
 | Policy A | 263 | 4.728 | 17.93% |
 | Policy B | 270 | 5.166 | 10.32% |
 | Repair-first validation | 262 | 5.264 | 8.63% |
 | Cost-first validation | 259 | 5.103 | 11.42% |
-| Oracle using known outcomes | 375 | 1.406 | 75.59% |
+| Outcome-aware oracle | 375 | 1.406 | 75.59% |
 
-Policy A and B are points selected from the evaluated curve. The validation policies choose settings within training repositories. The oracle uses recorded outcomes.
+The fixed reference runs AutoCodeRover with Qwen3.8-27B at the largest budget (`acr-qwen38@L3`) for every bug. Policy A is the cheapest evaluated setting that retains 263 repairs; Policy B has the most repairs. The validation policies select settings using training repositories. The oracle chooses with knowledge of recorded outcomes and is not a deployable policy.
 
 ## Review the evidence
 
