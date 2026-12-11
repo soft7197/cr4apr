@@ -6,9 +6,9 @@ The cohort contains 474 SWE-bench Verified and 259 Pro bugs from 15 repositories
 
 Agentless budgets use the first 1, 3, and 5 sampled patch candidates. Agentic budgets replay a recorded trajectory to fixed 25th, 50th, and 95th percentile cost caps set before evaluation. [The cap values](data/agentic_caps.csv) are in PFLOPs. A budget succeeds if any candidate within it passes verification. The full prefix or capped-run cost is charged, even after an earlier passing candidate.
 
-Cost is `2 × active parameters × processed tokens / 10^15`. It includes repair inference and issue/code embeddings, including batch padding. It excludes test execution and CPU work. The embedding model has 595,776,512 active parameters. The fixed reference is `acr-qwen38@L3`.
+Cost is `2 × active parameters × processed tokens / 10^15`. It includes repair inference and issue/code embeddings, including batch padding. It excludes test execution and CPU work. [Active parameter counts](data/active_parameters.csv) are 11,907,350,320 for Gemma, 23,572,403,200 for Devstral, 26,895,998,464 for Qwen, and 595,776,512 for the embedding model. Token counts in [token values](results/token_equivalents.csv) divide repair cost by `2 × active parameters`. The fixed reference is `acr-qwen38@L3`.
 
-Repair runs used a 96 GB RTX PRO 6000 Blackwell GPU and 256 GB of memory. vLLM served Gemma with NVFP4 and Devstral and Qwen with FP8. The SWE-bench harness verified patches in Docker. The main evaluation uses the first execution for each bug and repair system; up to two repeats contribute training labels.
+Repair runs used a 96 GB RTX PRO 6000 Blackwell GPU and 256 GB of memory. vLLM served Gemma with NVFP4 and Devstral and Qwen with FP8. The SWE-bench harness verified patches in Docker. The main evaluation uses the first execution for each bug and repair system; up to two repeats contribute training labels. Each configuration was executed three times on every bug; [executions 2 and 3](data/executions_2_3.csv) re-score the same decisions.
 
 ## Features and predictors
 

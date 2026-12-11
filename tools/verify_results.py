@@ -173,10 +173,121 @@ def main():
         close(max(values), summary["maximum"], "shuffle maximum")
         close((1 + summary["at_least_observed"]) / (1 + len(values)), summary["p"], "shuffle p")
 
+    # Table 11: repair-model tokens (embeddings excluded) for all four policies.
+    parameters = {row["model"]: int(row["active_parameters"]) for row in table("data/active_parameters.csv")}
+    active = np.array([parameters[str(cell).split("@")[0].split("-", 1)[1]] for cell in data["cells"]], float)
+
+    def tokens(actions):
+        col = actions.clip(min=0)
+        return float((data["C"][idx, col] * (actions >= 0) * 1e15 / (2 * active[col])).mean())
+
+    token_rows = table("results/token_equivalents.csv")
+    assert len(token_rows) == len(paper["tokens"]) == 5
+    reference_tokens = tokens(reference)
+    for expected, row in zip(paper["tokens"], token_rows):
+        label = "fixed_reference" if expected["policy"] == "Fixed reference" else expected["policy"]
+        assert row["setting"].lower() == expected["policy"].lower()
+        count = tokens(action_sets[label])
+        close(count, expected["token_equivalents_per_bug"], f"{label} tokens")
+        close(100 * (1 - count / reference_tokens), expected["token_reduction_percent"], f"{label} token saving")
+        close(float(row["token_savings_percent"]), expected["token_reduction_percent"], f"{label} token row")
+        cost = score(data, action_sets[label], fees[label])["pflops"]
+        close(cost, expected["cost"], f"{label} cost")
+        close(100 * (1 - cost / paper["reference"]["pflops"]), expected["flop_reduction_percent"], f"{label} FLOP saving")
+
+    # Table 11: the same decisions scored on executions 2 and 3.
+    run_y = np.zeros((3, 733, 27), bool)
+    run_c = np.zeros((3, 733, 27))
+    seen = np.zeros((3, 733, 27), int)
+    for row in table("data/executions_2_3.csv"):
+        k, i, j = int(row["execution"]) - 1, bugs[row["bug_id"]], cells[row["config"]]
+        assert k in (1, 2) and row["repository"] == str(data["repo"][i])
+        run_y[k, i, j] = row["outcome"] == "1"
+        run_c[k, i, j] = float(row["cost_pflops"])
+        seen[k, i, j] += 1
+    assert (seen[1:] == 1).all()
+
+    def run_score(k, actions, fee):
+        if k == 0:
+            return score(data, actions, fee)
+        col = actions.clip(min=0)
+        on = actions >= 0
+        return {"resolved": int((run_y[k, idx, col] & on).sum()), "pflops": float((run_c[k, idx, col] * on + fee).mean())}
+
+    three = paper["three_executions"]
+    reference_runs = [run_score(k, reference, np.zeros(733)) for k in range(3)]
+    assert [run["resolved"] for run in reference_runs] == three["reference"]["repairs"] == [263, 284, 277]
+    three_rows = {(row["policy"].lower(), int(row["execution"])): row for row in table("results/three_executions.csv")}
+    kept = []
+    for label, expected in three["policies"].items():
+        runs = [run_score(k, action_sets[label], fees[label]) for k in range(3)]
+        saving = [100 * (1 - run["pflops"] / reference_runs[k]["pflops"]) for k, run in enumerate(runs)]
+        assert [run["resolved"] for run in runs] == expected["repairs"], label
+        for k in range(3):
+            close(runs[k]["pflops"], expected["pflops"][k], f"{label} execution {k + 1}")
+            close(saving[k], expected["saving_percent"][k], f"{label} saving {k + 1}")
+            row = three_rows[label.lower(), k + 1]
+            assert int(row["repairs"]) == runs[k]["resolved"]
+            close(float(row["saving_percent"]), saving[k], f"{label} row {k + 1}")
+        assert min(saving) > 0, label
+        close(np.mean(saving), expected["saving_mean"], f"{label} mean saving")
+        close(np.std(saving, ddof=1), expected["saving_sd"], f"{label} saving SD")
+        share = 100 * np.mean(expected["repairs"]) / np.mean(three["reference"]["repairs"])
+        close(share, expected["repairs_kept_percent"], f"{label} repairs kept")
+        kept.append(share)
+
+    # Section 6.2: what Gemma and Devstral add to Qwen.
+    solved = data["known"] & data["present"] & (data["Y"] > 0.5)
+    names = [str(cell) for cell in data["cells"]]
+    qwen = np.array(["-qwen38@" in name for name in names])
+    twin = np.array([cells[name.split("-", 1)[0] + "-qwen38@" + name.split("@")[1]] for name in names])
+    restriction = paper["qwen_restriction"]
+    col = plot["actions_A"].clip(min=0)
+    other = (plot["actions_A"] >= 0) & ~qwen[col]
+    assert int(solved.any(axis=1).sum()) == restriction["repairable_bugs"] == 375
+    assert int((solved[:, ~qwen].any(axis=1) & ~solved[:, qwen].any(axis=1)).sum()) == restriction["repaired_only_without_qwen"] == 32
+    assert int(other.sum()) == restriction["policy_A_non_qwen_choices"] == 23
+    assert int(solved[idx, col][other].sum()) == restriction["their_repairs"] == 6
+    assert int(solved[idx, twin[col]][other].sum()) == restriction["qwen_same_scaffold_budget_repairs"] == 10
+
+    # Section 6.3: routing curves of the full predictor and logistic regression.
+    curves = {}
+    for row in table("results/router_curve.csv"):
+        curves.setdefault(row["model"], []).append(row)
+    for row in curves["Logistic regression"]:
+        if int(row["declines"]) == 733:  # decline every bug: no repairs, feature cost only
+            assert int(row["resolved"]) == 0
+            close(float(row["pflops"]), data["charge"].mean(), "logistic decline-all point")
+            continue
+        setting = {"weight": float(row["weight"]), "threshold": float(row["threshold"])}
+        actual = score(data, route(logistic["p"], plot["predicted_cost"], setting), data["charge"])
+        assert actual["resolved"] == int(row["resolved"]) and actual["declines"] == int(row["declines"])
+        close(actual["pflops"], float(row["pflops"]), "logistic curve")
+
+    def cheapest(rows):
+        best = np.full(400, np.inf)
+        for row in rows:
+            best[:int(row["resolved"]) + 1] = np.minimum(best[:int(row["resolved"]) + 1], float(row["pflops"]))
+        return best
+
+    full, logit = cheapest(curves["MIRT + MLP"]), cheapest(curves["Logistic regression"])
+    comparison = paper["logistic_comparison"]
+    targets = range(1, 264)
+    assert sum(full[t] < logit[t] - 1e-12 for t in targets) == comparison["full_cheaper"] == 191
+    assert max(int(row["resolved"]) for row in curves["MIRT + MLP"]) == comparison["full_max_repairs"] == 270
+    assert max(int(row["resolved"]) for row in curves["Logistic regression"]) == comparison["logistic_max_repairs"] == 266
+    close(logit[263], paper["restrictions"]["Logistic regression"]["263"]["pflops"], "logistic at 263")
+    close(100 * (1 - logit[263] / paper["reference"]["pflops"]), comparison["logistic_saving_percent_at_263"], "logistic saving")
+
     print("Matrix: 733 bugs, 27 configurations; 19,336 known, 452 unknown, 3 absent")
     print(f"Policy A: 263 repairs, {paper['policies']['A']['pflops']:.6f} PFLOPs/bug; "
           f"Policy B: 270, {paper['policies']['B']['pflops']:.6f}")
     print("Baseline settings: 354; feature shuffles: 199; oracle repairs: 375")
+    print("Tokens saved: " + ", ".join(f"{item['policy']} {item['token_reduction_percent']:.2f}%" for item in paper["tokens"][1:]))
+    print(f"Three executions: reference repairs {three['reference']['repairs']}; every policy saves cost in each; "
+          f"repairs kept {min(kept):.1f}-{max(kept):.1f}%")
+    print("Qwen restriction: 32 bugs repaired only without Qwen; Policy A: 23 non-Qwen choices, 6 vs. 10 repairs")
+    print("Logistic regression: full predictor cheaper at 191 of 263 targets; maximum 270 vs. 266 repairs")
     print("All checks passed.")
 
 

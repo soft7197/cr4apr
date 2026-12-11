@@ -5950,6 +5950,20 @@
       "token_reduction_percent": 9.738095867778885,
       "cost": 5.166413395794741,
       "flop_reduction_percent": 10.319317389658721
+    },
+    {
+      "policy": "repair-first validation",
+      "token_equivalents_per_bug": 97960.18267394265,
+      "token_reduction_percent": 8.530352634359595,
+      "cost": 5.263765666725915,
+      "flop_reduction_percent": 8.629437497762938
+    },
+    {
+      "policy": "cost-first validation",
+      "token_equivalents_per_bug": 94969.34829467934,
+      "token_reduction_percent": 11.323023682256883,
+      "cost": 5.102786124681134,
+      "flop_reduction_percent": 11.423785164294431
     }
   ],
   "decline": {
@@ -6013,5 +6027,138 @@
       "median": 11.311243570977602,
       "maximum": 36.462406903737644
     }
+  },
+  "three_executions": {
+    "source": "Executions 2 and 3: data/executions_2_3.csv; execution 1: data/solve_matrix.csv. Decisions: results/policy_decisions.csv, unchanged.",
+    "reference": {
+      "repairs": [
+        263,
+        284,
+        277
+      ],
+      "pflops": [
+        5.760898830623966,
+        5.673041638959263,
+        5.8235092805795965
+      ],
+      "mean_repairs": 274.6666666666667
+    },
+    "policies": {
+      "repair-first validation": {
+        "repairs": [
+          262,
+          278,
+          272
+        ],
+        "pflops": [
+          5.263765666725915,
+          5.1990658042474935,
+          5.4045109041388555
+        ],
+        "saving_percent": [
+          8.629437497762938,
+          8.35488023667532,
+          7.194946487644982
+        ],
+        "saving_mean": 8.059754740694414,
+        "saving_sd": 0.761423278020045,
+        "repairs_kept_percent": 98.54368932038835
+      },
+      "cost-first validation": {
+        "repairs": [
+          259,
+          275,
+          270
+        ],
+        "pflops": [
+          5.102786124681134,
+          5.029711759312796,
+          5.248456818793015
+        ],
+        "saving_percent": [
+          11.423785164294431,
+          11.340122646525963,
+          9.874672368159231
+        ],
+        "saving_mean": 10.87952672632654,
+        "saving_sd": 0.871234219406996,
+        "repairs_kept_percent": 97.57281553398057
+      },
+      "Policy A": {
+        "repairs": [
+          263,
+          270,
+          263
+        ],
+        "pflops": [
+          4.7276922780406565,
+          4.671957642749783,
+          4.903833163865912
+        ],
+        "saving_percent": [
+          17.934815086336144,
+          17.646336126542728,
+          15.792472758318542
+        ],
+        "saving_mean": 17.124541323732473,
+        "saving_sd": 1.162587641764618,
+        "repairs_kept_percent": 96.60194174757281
+      },
+      "Policy B": {
+        "repairs": [
+          270,
+          277,
+          273
+        ],
+        "pflops": [
+          5.166413395794741,
+          5.060851218400542,
+          5.2906343726940035
+        ],
+        "saving_percent": [
+          10.319317389658721,
+          10.791220292735758,
+          9.1504088378916
+        ],
+        "saving_mean": 10.086982173428693,
+        "saving_sd": 0.8447190640162213,
+        "repairs_kept_percent": 99.5145631067961
+      }
+    }
+  },
+  "qwen_restriction": {
+    "repairable_bugs": 375,
+    "repaired_only_without_qwen": 32,
+    "repaired_by_some_qwen_configuration": 343,
+    "policy_A_non_qwen_choices": 23,
+    "their_repairs": 6,
+    "qwen_same_scaffold_budget_repairs": 10,
+    "by_choice": {
+      "acr-gemma@L3": {
+        "bugs": 4,
+        "repairs": 1,
+        "qwen_same_scaffold_budget_repairs": 1
+      },
+      "agentless-devstral@L3": {
+        "bugs": 5,
+        "repairs": 1,
+        "qwen_same_scaffold_budget_repairs": 2
+      },
+      "agentless-gemma@L3": {
+        "bugs": 14,
+        "repairs": 4,
+        "qwen_same_scaffold_budget_repairs": 7
+      }
+    }
+  },
+  "logistic_comparison": {
+    "targets": 263,
+    "full_cheaper": 191,
+    "logistic_cheaper": 72,
+    "full_max_repairs": 270,
+    "logistic_max_repairs": 266,
+    "logistic_pflops_at_263": 4.446922672086909,
+    "full_pflops_at_263": 4.727692278040653,
+    "logistic_saving_percent_at_263": 22.808526883898427
   }
 }

@@ -1,0 +1,5 @@
+model,role,active_parameters
+gemma,repair model (Gemma 4 12B),11907350320
+devstral,repair model (Devstral Small 2 24B),23572403200
+qwen38,repair model (Qwen3.8-27B),26895998464
+embedding,issue and code embeddings,595776512
