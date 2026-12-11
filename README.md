@@ -2,7 +2,7 @@
 
 Artifact for the ACM SAC 2027 paper by Aslan Safarovich Abdinabiev and Byungjeong Lee (University of Seoul).
 
-The router chooses a scaffold, model and budget for a bug before any repair runs, or declines the bug. It was trained on 733 SWE-bench Verified and Pro bugs from 15 repositories. Each bug was run with 27 configurations: 3 scaffolds × 3 models × 3 budgets.
+The router predicts which scaffold, model and budget to use for a bug before any repair runs, or recommends skipping the bug. It was trained on 733 SWE-bench Verified and Pro bugs from 15 repositories. Each bug was run with 27 configurations: 3 scaffolds × 3 models × 3 budgets.
 
 ## Setup
 
@@ -27,17 +27,16 @@ The router reads the Python files at the current commit (`--commit` to choose an
 - [data/solve_matrix.csv](data/solve_matrix.csv): outcome and cost of every bug and configuration.
 - [data/frozen_input.npz](data/frozen_input.npz): the same matrix as arrays, plus the bug features and embeddings.
 - [data/executions_2_3.csv](data/executions_2_3.csv): outcomes and costs of the second and third executions.
-- [router/models/](router/models/): the trained router.
+- [router/models/](router/models/): the trained models.
 
 [DATA.md](DATA.md) describes every file. [BASELINES.md](BASELINES.md) lists the adapted baseline methods.
 
 ## Check the paper's numbers
 
 ```bash
-python tools/verify_results.py
+python tools/verify_results.py   # recomputes the paper's repairs and costs from the data
+python tools/check_hashes.py     # checks that no file has changed
 ```
-
-It recomputes the reported repairs and costs from the data and ends with `All checks passed.` `python tools/check_hashes.py` confirms that no file has changed.
 
 ## Citation
 
