@@ -6152,13 +6152,13 @@
     }
   },
   "logistic_comparison": {
-    "targets": 263,
-    "full_cheaper": 191,
-    "logistic_cheaper": 72,
     "full_max_repairs": 270,
     "logistic_max_repairs": 266,
     "logistic_pflops_at_263": 4.446922672086909,
     "full_pflops_at_263": 4.727692278040653,
-    "logistic_saving_percent_at_263": 22.808526883898427
+    "agentless_choices_at_263": {
+      "logistic": 236,
+      "full": 208
+    }
   }
 }

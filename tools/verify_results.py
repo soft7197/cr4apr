@@ -272,12 +272,21 @@ def main():
 
     full, logit = cheapest(curves["MIRT + MLP"]), cheapest(curves["Logistic regression"])
     comparison = paper["logistic_comparison"]
-    targets = range(1, 264)
-    assert sum(full[t] < logit[t] - 1e-12 for t in targets) == comparison["full_cheaper"] == 191
     assert max(int(row["resolved"]) for row in curves["MIRT + MLP"]) == comparison["full_max_repairs"] == 270
     assert max(int(row["resolved"]) for row in curves["Logistic regression"]) == comparison["logistic_max_repairs"] == 266
-    close(logit[263], paper["restrictions"]["Logistic regression"]["263"]["pflops"], "logistic at 263")
-    close(100 * (1 - logit[263] / paper["reference"]["pflops"]), comparison["logistic_saving_percent_at_263"], "logistic saving")
+    for count in ("100", "200", "263"):  # Table 8 rows used in Section 6.3
+        close(full[int(count)], paper["restrictions"]["Full configuration space"][count]["pflops"], f"full at {count}")
+        close(logit[int(count)], paper["restrictions"]["Logistic regression"][count]["pflops"], f"logistic at {count}")
+    close(logit[263], comparison["logistic_pflops_at_263"], "logistic at 263")
+    close(full[263], comparison["full_pflops_at_263"], "full predictor at 263")
+    # At 263 repairs, logistic regression sends more bugs to the cheaper Agentless scaffold.
+    agentless = np.array([str(cell).startswith("agentless") for cell in data["cells"]])
+    row = next(r for r in curves["Logistic regression"] if int(r["resolved"]) == 263)
+    lr_263 = route(logistic["p"], plot["predicted_cost"], {"weight": float(row["weight"]), "threshold": float(row["threshold"])})
+    assert score(data, lr_263, data["charge"])["resolved"] == 263
+    counts = {"logistic": int(agentless[lr_263[lr_263 >= 0]].sum()),
+              "full": int(agentless[plot["actions_A"][plot["actions_A"] >= 0]].sum())}
+    assert counts == comparison["agentless_choices_at_263"] == {"logistic": 236, "full": 208}
 
     print("Matrix: 733 bugs, 27 configurations; 19,336 known, 452 unknown, 3 absent")
     print(f"Policy A: 263 repairs, {paper['policies']['A']['pflops']:.6f} PFLOPs/bug; "
@@ -287,7 +296,7 @@ def main():
     print(f"Three executions: reference repairs {three['reference']['repairs']}; every policy saves cost in each; "
           f"repairs kept {min(kept):.1f}-{max(kept):.1f}%")
     print("Qwen restriction: 32 bugs repaired only without Qwen; Policy A: 23 non-Qwen choices, 6 vs. 10 repairs")
-    print("Logistic regression: full predictor cheaper at 191 of 263 targets; maximum 270 vs. 266 repairs")
+    print("Logistic regression at 263 repairs: 4.447 vs. 4.728 PFLOPs/bug, 236 vs. 208 Agentless choices; maximum 266 vs. 270 repairs")
     print("All checks passed.")
 
 
