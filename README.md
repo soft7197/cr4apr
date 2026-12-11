@@ -1,7 +1,5 @@
 # Predictive Configuration Routing for Cost-Efficient LLM-Based Program Repair
 
-Artifact for the ACM SAC 2027 paper by Aslan Safarovich Abdinabiev and Byungjeong Lee (University of Seoul).
-
 The router predicts which scaffold, model and budget to use for a bug before any repair runs, or recommends skipping the bug. It was trained on 733 SWE-bench Verified and Pro bugs from 15 repositories. Each bug was run with 27 configurations: 3 scaffolds × 3 models × 3 budgets.
 
 ## Setup
