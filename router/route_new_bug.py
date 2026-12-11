@@ -1,4 +1,4 @@
-"""Score a feature record with the fitted router."""
+"""Choose a repair configuration for one bug, from its issue text and Git repository."""
 
 from __future__ import annotations
 
@@ -28,8 +28,7 @@ def normalize(values, state):
     return np.clip((filled - state["mean"]) / state["scale"], -8, 8).astype(np.float32)
 
 
-def read_input(path):
-    record = json.loads(Path(path).read_text(encoding="utf-8"))
+def read_input(record):
     names = FIXED_NAMES
     with np.load(DATA, allow_pickle=False) as z:
         cells = [str(cell) for cell in z["cells"]]
@@ -75,8 +74,13 @@ def predict_one(fold, scalar, semantic):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Route one prepared bug feature record")
-    parser.add_argument("input", help="JSON with scalar, semantic, and feature_pflops")
+    parser = argparse.ArgumentParser(description="Choose a repair configuration for one bug")
+    parser.add_argument("--repo", type=Path, help="Local Git repository of the project")
+    parser.add_argument("--issue-file", type=Path, help="Issue text (UTF-8)")
+    parser.add_argument("--commit", default="HEAD", help="Commit with the bug (default: HEAD)")
+    parser.add_argument("--model-path", help="Local copy of the pinned embedding model")
+    parser.add_argument("--save-features", type=Path, help="Also save the prepared input to this file")
+    parser.add_argument("input", nargs="?", help="Prepared input JSON, instead of --repo and --issue-file")
     parser.add_argument("--policy", choices=("A", "B", "custom"), default="A")
     parser.add_argument("--lambda-cost", type=float)
     parser.add_argument("--threshold", type=float)
@@ -84,7 +88,19 @@ def main():
     parser.add_argument("--fold", type=int, choices=range(15), metavar="0..14",
                         help="Use one saved fold; default averages all 15 fits")
     args = parser.parse_args()
-    record, scalar, semantic, feature_cost, cells = read_input(args.input)
+    if args.repo is not None or args.issue_file is not None:
+        if args.repo is None or args.issue_file is None or args.input is not None:
+            parser.error("give --repo and --issue-file together, or one prepared input file")
+        from prepare_new_bug import prepare
+        issue = args.issue_file.read_text(encoding="utf-8")
+        record = prepare(args.repo, issue, args.commit, args.issue_file.stem, args.model_path)
+        if args.save_features is not None:
+            args.save_features.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    elif args.input is not None:
+        record = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    else:
+        parser.error("give --repo and --issue-file, or a prepared input file")
+    record, scalar, semantic, feature_cost, cells = read_input(record)
     paper = json.loads(PAPER.read_text(encoding="utf-8"))
     if args.policy == "custom":
         if args.lambda_cost is None or args.threshold is None:
@@ -111,6 +127,7 @@ def main():
     attempt = reason == "attempt"
     result = {
         "bug_id": record.get("bug_id"),
+        "commit": record.get("commit"),
         "fit": f"fold_{args.fold:02d}" if args.fold is not None else "mean_of_15_saved_fits",
         "policy": args.policy,
         "lambda_cost": weight,

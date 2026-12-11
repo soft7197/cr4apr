@@ -14,11 +14,13 @@ pip install -r requirements.txt
 
 ## Route a bug
 
+Give the issue text and the project's Git repository:
+
 ```bash
-python router/route_new_bug.py examples/feature_input.json --policy A
+python router/route_new_bug.py --repo path/to/project --issue-file issue.txt
 ```
 
-The example is the prepared input for one benchmark bug. To route your own bug, prepare the same input from the issue text and the repository at its base commit. See [ROUTER_USAGE.md](ROUTER_USAGE.md).
+The router reads the Python files at the current commit (`--commit` to choose another), computes the bug's features, and prints the configuration to run. The first run downloads the embedding model (about 1.2 GB). See [ROUTER_USAGE.md](ROUTER_USAGE.md).
 
 ## Data
 

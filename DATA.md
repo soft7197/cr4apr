@@ -26,6 +26,7 @@ The first execution has 19,336 known, 452 unknown and 3 absent cells. In executi
 
 | File | Content |
 |---|---|
+| [router/](router/) | `route_new_bug.py` routes a bug; `prepare_new_bug.py` computes its features. |
 | [router/models/](router/models/) | `NN.pt` (success model) and `NN.cost.joblib` (cost model) for fold `NN`. Fold `NN` was trained without the `NN`-th repository in alphabetical order (`00` ansible/ansible, …, `14` sympy/sympy). |
 | [results/plot_inputs.npz](results/plot_inputs.npz) | Predictions for each bug from the model that did not see its repository: `p[0]` repair probability, `p[1]` the same without the MLP correction, `predicted_cost`, `training_mean_cost`, and the actions of Policy A and B (`actions_A`, `actions_B`; −1 = decline). |
 | [results/policy_decisions.csv](results/policy_decisions.csv) | Each policy's choice for each bug, whether it repaired the bug, and its cost. |

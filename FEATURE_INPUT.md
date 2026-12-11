@@ -1,6 +1,6 @@
-# Compute the router input
+# Feature rules
 
-Use only the issue text and the Python files at the bug's base commit. Do not use patches, test results or later commits. The 16 `scalar` keys are listed in [data/fixed_features.csv](data/fixed_features.csv).
+`router/route_new_bug.py` computes these features itself (code: [router/prepare_new_bug.py](router/prepare_new_bug.py)). This page documents the rules. They use only the issue text and the Python files at the bug's commit. The 16 `scalar` keys are listed in [data/fixed_features.csv](data/fixed_features.csv).
 
 ## 1. Issue features
 
