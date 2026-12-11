@@ -1,6 +1,6 @@
 # Predictive Configuration Routing for Cost-Efficient LLM-Based Program Repair
 
-Artifact for the ACM SAC 2027 paper by Aslan Abdinabiev and Byungjeong Lee (University of Seoul).
+Artifact for the ACM SAC 2027 paper by Aslan Safarovich Abdinabiev and Byungjeong Lee (University of Seoul).
 
 We evaluate 27 repair configurations on 733 bugs from 15 repositories. Each configuration combines a scaffold, model, and budget. A repair counts only when a patch passes benchmark verification. Cost is mean PFLOPs (quadrillions of estimated floating-point operations) per bug, including feature extraction.
 
@@ -29,7 +29,7 @@ Run `python tools/verify_results.py` from this folder to check the reported numb
 
 ```bibtex
 @inproceedings{abdinabiev2027routing,
-  author    = {Abdinabiev, Aslan and Lee, Byungjeong},
+  author    = {Abdinabiev, Aslan Safarovich and Lee, Byungjeong},
   title     = {Predictive Configuration Routing for Cost-Efficient {LLM}-Based Program Repair},
   booktitle = {Proceedings of the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)},
   address   = {Gwangju, South Korea},
