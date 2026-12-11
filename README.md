@@ -2,28 +2,40 @@
 
 Artifact for the ACM SAC 2027 paper by Aslan Safarovich Abdinabiev and Byungjeong Lee (University of Seoul).
 
-We evaluate 27 repair configurations on 733 bugs from 15 repositories. Each configuration combines a scaffold, model, and budget. A repair counts only when a patch passes benchmark verification. Cost is mean PFLOPs (quadrillions of estimated floating-point operations) per bug, including feature extraction.
+The router chooses a scaffold, model and budget for a bug before any repair runs, or declines the bug. It was trained on 733 SWE-bench Verified and Pro bugs from 15 repositories. Each bug was run with 27 configurations: 3 scaffolds × 3 models × 3 budgets.
 
-| Policy | Confirmed repairs | PFLOPs/bug | Cost saved vs. reference |
-|---|---:|---:|---:|
-| Fixed reference | 263 | 5.761 | 0% |
-| Policy A | 263 | 4.728 | 17.93% |
-| Policy B | 270 | 5.166 | 10.32% |
-| Repair-first validation | 262 | 5.264 | 8.63% |
-| Cost-first validation | 259 | 5.103 | 11.42% |
-| Outcome-aware oracle | 375 | 1.406 | 75.59% |
+## Setup
 
-The fixed reference runs AutoCodeRover with Qwen3.8-27B at the largest budget (`acr-qwen38@L3`) for every bug. Policy A is the cheapest evaluated setting that retains 263 repairs; Policy B has the most repairs. The validation policies select settings using training repositories. The oracle chooses with knowledge of recorded outcomes and is not a deployable policy.
+Python 3.13:
 
-## Review the evidence
+```bash
+pip install -r requirements.txt
+```
 
-- [Results and figures](RESULTS.md), with [full-precision values](results/paper_numbers.json)
-- [Solve matrix](data/solve_matrix.csv), [field guide](MATRIX_GUIDE.md), and [per-bug policy decisions](results/policy_decisions.csv)
-- [Executions 2 and 3](data/executions_2_3.csv) and [savings in each execution](results/three_executions.csv)
-- [Baseline adaptations](BASELINES.md), [all baseline settings](results/baseline_sweeps.csv), and [method settings](METHOD_SETTINGS.md)
-- [Reproduction guide](REPRODUCTION.md) and [new-bug router guide](ROUTER_USAGE.md)
+## Route a bug
 
-Run `python tools/verify_results.py` from this folder to check the reported numbers against the saved outcomes.
+```bash
+python router/route_new_bug.py examples/feature_input.json --policy A
+```
+
+The example is the prepared input for one benchmark bug. To route your own bug, prepare the same input from the issue text and the repository at its base commit. See [ROUTER_USAGE.md](ROUTER_USAGE.md).
+
+## Data
+
+- [data/solve_matrix.csv](data/solve_matrix.csv): outcome and cost of every bug and configuration.
+- [data/frozen_input.npz](data/frozen_input.npz): the same matrix as arrays, plus the bug features and embeddings.
+- [data/executions_2_3.csv](data/executions_2_3.csv): outcomes and costs of the second and third executions.
+- [router/models/](router/models/): the trained router.
+
+[DATA.md](DATA.md) describes every file. [BASELINES.md](BASELINES.md) lists the adapted baseline methods.
+
+## Check the paper's numbers
+
+```bash
+python tools/verify_results.py
+```
+
+It recomputes the reported repairs and costs from the data and ends with `All checks passed.` `python tools/check_hashes.py` confirms that no file has changed.
 
 ## Citation
 

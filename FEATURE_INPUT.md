@@ -1,12 +1,13 @@
-# Prepare a new-bug feature record
+# Compute the router input
 
-Use the issue text and Python files at the exact base commit. Do not use patches, benchmark verdicts, or later repository state. The 16 JSON keys are listed in [fixed_features.csv](data/fixed_features.csv).
+Use only the issue text and the Python files at the bug's base commit. Do not use patches, test results or later commits. The 16 `scalar` keys are listed in [data/fixed_features.csv](data/fixed_features.csv).
 
-## Issue signals
+## 1. Issue features
 
-`pub_len_words` is `len(issue_text.split())`. `pub_n_code_blocks` is the number of triple-backtick markers divided by two, rounded down. `pub_n_code_lines` counts nonempty lines starting with four spaces.
-
-The three indicators are `1` when the issue matches their regex, otherwise `0`:
+- `pub_len_words`: `len(issue_text.split())`.
+- `pub_n_code_blocks`: number of triple-backtick markers divided by two, rounded down.
+- `pub_n_code_lines`: number of nonempty lines that start with four spaces.
+- The three indicators below are `1` if the issue matches the regex, otherwise `0`:
 
 ```text
 pub_has_stack_trace (multiline): Traceback \(most recent call last\)|^\s*File "[^"]+", line \d+|^\s*at [\w$.]+\([\w.]+:\d+\)|^[A-Za-z_][\w.]*(?:Error|Exception):
@@ -14,26 +15,42 @@ pub_has_steps_to_reproduce (ignore case, multiline): steps? to reproduce|to repr
 pub_has_expected_vs_observed (ignore case): expected(?:\s+(?:behaviou?r|result|output))?|actual(?:\s+(?:behaviou?r|result|output))?|but (?:got|returns?|raises?|it)|instead (?:of|it)|should (?:be|return|raise|not)
 ```
 
-## Retrieved-file signals
+## 2. Retrieve eight files
 
-List `.py` blobs at the base commit, excluding symlinks and files over 1,000,000 bytes. Decode file text as UTF-8 with replacement. Split camel case, lowercase, and keep alphanumeric tokens starting with a letter and longer than two characters. Remove these stop words:
+1. List the `.py` files at the base commit. Skip symlinks and files over 1,000,000 bytes. Read files as UTF-8 with replacement.
+2. Tokenize: split camel case, lowercase, keep alphanumeric tokens that start with a letter and are longer than two characters, and remove these stop words:
 
 ```text
 the and for this that with from have when then not but are was can will should would could into has its more than also does did using use return self true false none def class import else elif while try except pass as is in of to on at a an be by or if it i we you they my our your
 ```
 
-Count query tokens in the issue. For each eligible file, count tokens in its first 12,000 characters. With `N` files and `df` files containing a token, set `idf = ln(1 + (N - df + 0.5) / (df + 0.5))`. For each query token in the file, add `idf × min(issue_count, 3) × file_count / (file_count + 1.2 × norm)`, where `norm = 0.5 + 0.5 × total_file_tokens / 1000`. Add `3 × idf` for each query token in the path. Add 20 if the full path or basename occurs verbatim in the issue.
+3. Count the query tokens in the issue. For each file, count tokens in its first 12,000 characters.
+4. Score each file. With `N` files and `df` files containing a token, `idf = ln(1 + (N - df + 0.5) / (df + 0.5))`. For each query token in the file, add `idf × min(issue_count, 3) × file_count / (file_count + 1.2 × norm)`, where `norm = 0.5 + 0.5 × total_file_tokens / 1000`. Add `3 × idf` for each query token in the file path. Add 20 if the full path or the file name appears in the issue.
+5. Sort by score (ties by path) and keep the top eight. A repository with fewer files gives fewer.
 
-Rank files by decreasing score, breaking ties by path. Keep eight. `code_query_terms` is the number of distinct issue query tokens. `code_top_score` is the highest selected score, or zero. `code_margin` is the highest minus second-highest score, or zero.
+## 3. Code features
 
-Parse each selected file with Python AST. Count `Raise`, `Import`/`ImportFrom`, `FunctionDef`/`AsyncFunctionDef`, `Assert`, and `If`/`IfExp`/`ExceptHandler`/`BoolOp` nodes for the corresponding `code_*_mean` inputs. `code_lines_mean` averages `splitlines()` counts. A parse error gives zero AST counts. `code_test_share` is the fraction of selected paths containing `test`, ignoring case. Use zero for all file aggregates when no file is selected.
+- `code_query_terms`: number of distinct query tokens in the issue.
+- `code_top_score`: highest score among the retrieved files, or 0.
+- `code_margin`: highest minus second-highest score, or 0.
+- Parse each retrieved file with Python `ast` and average over those files:
+  - `code_raises_mean`: `Raise` nodes.
+  - `code_imports_mean`: `Import` and `ImportFrom` nodes.
+  - `code_functions_mean`: `FunctionDef` and `AsyncFunctionDef` nodes.
+  - `code_asserts_mean`: `Assert` nodes.
+  - `code_branches_mean`: `If`, `IfExp`, `ExceptHandler` and `BoolOp` nodes.
+  - `code_lines_mean`: `len(text.splitlines())`.
+- A file that fails to parse counts 0 for the AST features.
+- `code_test_share`: share of the retrieved paths that contain `test` (any case).
+- If no file is retrieved, all code features are 0.
 
-## Semantic vector and charge
+## 4. Embeddings
 
-For each selected file, choose the 20 lines with the most distinct issue-token matches, breaking ties by line number. Include each line and its neighbors; retain source order, cap each line at 240 characters, and cap the joined fragment at 12,000 characters. Join `path`, newline, and fragment for each file, then join files with two newlines and strip outer whitespace. This is the code text for the code embedding. The issue embedding uses the original issue text.
+1. Build the code text. In each retrieved file, pick the 20 lines with the most distinct issue tokens (ties by line number). Keep each line and its neighbors in source order. Cut each line to 240 characters and each file's fragment to 12,000 characters. Write `path`, a newline, then the fragment. Join the files with two newlines and strip outer whitespace.
+2. Embed with [Qwen3-Embedding-0.6B at this snapshot](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3), using Hugging Face Transformers. Prefix the issue text with `Instruct: Represent the software bug symptoms and the kind of code change required.\nQuery: ` and the code text with `Instruct: Represent the code structure and repair-relevant behavior of this source context.\nQuery: ` (`\n` is a real newline).
+3. Use left padding in batches of eight. Truncate the issue to 384 tokens and the code text to 640 tokens. Take the last-token hidden state and L2-normalize it (1,024 values).
+4. `semantic` = issue vector, code vector, issue − code, issue × code (4,096 values).
 
-Use [this exact Qwen3-Embedding-0.6B snapshot](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3). Prefix the issue text with `Instruct: Represent the software bug symptoms and the kind of code change required.\nQuery: `. Prefix the code text with `Instruct: Represent the code structure and repair-relevant behavior of this source context.\nQuery: `. In both prompts, `\n` means a real newline.
+## 5. Feature cost
 
-Use left-padded batches of eight. Truncate issue/code inputs to 384/640 tokens, take the last-token hidden state, and L2-normalize each 1,024-value vector. Concatenate issue, code, issue minus code, and issue times code. Set `feature_pflops` to `2 × 595776512 × (padded issue tokens + padded code tokens) / 10^15`.
-
-The router accepts this prepared vector. Producing it from raw text requires the embedding weights and a compatible Transformers runtime in addition to [requirements.txt](requirements.txt).
+`feature_pflops = 2 × 595,776,512 × (padded issue tokens + padded code tokens) / 10^15`.

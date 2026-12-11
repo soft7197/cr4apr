@@ -1,26 +1,50 @@
 # Route a new bug
 
-Supply features from the issue and repository source at its exact base commit. The router scores all 27 configurations before running repair or verification.
+The router reads one JSON file with the bug's features and returns the configuration to run.
 
 ```bash
-python router/route_new_bug.py examples/feature_input.json --policy A --output decision.json
+python router/route_new_bug.py my_bug.json --policy A --output decision.json
 ```
 
-The example shows the JSON format. Its zero embedding is only a placeholder, so its routing decision is not meaningful. For a real bug, set:
+## Input
 
-- `bug_id`: any string identifying the issue.
-- `scalar`: exactly the 16 named finite numbers in [data/fixed_features.csv](data/fixed_features.csv). Counts and indicators come from the issue and retrieved base-commit files. Retrieval values use the same ranked files.
-- `semantic`: exactly 4,096 finite numbers: issue embedding, code embedding, their difference, and their elementwise product (1,024 values each).
-- `feature_pflops`: nonnegative cost of producing those embeddings, in PFLOPs.
-
-[Feature preparation](FEATURE_INPUT.md) gives the exact retrieval, embedding, and cost rules. Use only issue text and repository files at the bug's base commit. The router needs the prepared numbers; raw issue text alone is not a valid input.
-
-`--policy A` uses the least-cost evaluated setting retaining 263 repairs; `--policy B` uses the maximum-repair setting. These are descriptive study settings. For another preference, run:
-
-```bash
-python router/route_new_bug.py my_bug.json --policy custom --lambda-cost 0.02 --threshold 0.25
+```json
+{
+  "bug_id": "my-bug",
+  "scalar": {"pub_len_words": 158, "...": "16 named values"},
+  "semantic": ["4,096 numbers"],
+  "feature_pflops": 0.0012
+}
 ```
 
-The custom policy scores `predicted success − lambda_cost × predicted execution cost`. It declines if the best score is nonpositive or its probability is below the threshold. By default, the router averages 15 saved repository-fold fits; `--fold 0` through `--fold 14` selects one. Performance of the averaged fit on new bugs was not measured in the study.
+- `scalar`: the 16 features listed in [data/fixed_features.csv](data/fixed_features.csv).
+- `semantic`: issue embedding, code embedding, their difference and their elementwise product (1,024 values each).
+- `feature_pflops`: cost of computing the embeddings, in PFLOPs.
 
-The output's `decision` is a configuration such as `acr-qwen38@L3`, or `decline`. `acr` means AutoCodeRover; `agentless` and `sweagent` name the other scaffolds. L1–L3 are increasing budgets. `reason` says `attempt`, `nonpositive_utility`, or `below_probability_threshold`. `selected_probability` is the best configuration's predicted repair probability, not a verified repair. `selected_execution_pflops` is zero on a decline; `predicted_total_pflops` still includes feature cost. `configurations` lists predictions and scores for all 27 choices. For an attempt, run the selected configuration and verify its patches.
+[FEATURE_INPUT.md](FEATURE_INPUT.md) explains how to compute these from the issue text and the repository at the bug's base commit. [examples/feature_input.json](examples/feature_input.json) is a complete input for `astropy__astropy-12907`.
+
+## Options
+
+| Option | Meaning |
+|---|---|
+| `--policy A` | Policy A from the paper: the fixed reference's repairs at lower cost. Default. |
+| `--policy B` | Policy B from the paper: the most repairs. |
+| `--policy custom --lambda-cost L --threshold T` | Score = repair probability − L × predicted cost. Decline if the best score is ≤ 0 or its probability is below T. A larger L prefers cheaper configurations. |
+| `--fold 0`–`14` | Use one of the 15 trained models instead of their average. |
+| `--output FILE` | Write the result to a file. Without it, the result is printed. |
+
+## Output
+
+- `decision`: the configuration to run, such as `acr-qwen38@L3`, or `decline`.
+- `reason`: `attempt`, `nonpositive_utility` or `below_probability_threshold`.
+- `selected_probability`: predicted repair probability of the chosen configuration.
+- `selected_execution_pflops`: its predicted cost.
+- `configurations`: probability, predicted cost and score of all 27 configurations.
+
+Configuration names have the form `scaffold-model@budget`:
+
+- Scaffolds: `acr` (AutoCodeRover), `agentless` (Agentless), `sweagent` (SWE-agent).
+- Models: `gemma` (Gemma 4 12B), `devstral` (Devstral Small 2 24B), `qwen38` (Qwen3.8-27B).
+- Budgets: `L1`, `L2`, `L3` (small, medium, large). For Agentless they are the first 1, 3 and 5 patch candidates. For AutoCodeRover and SWE-agent they are cost caps, listed in [data/agentic_caps.csv](data/agentic_caps.csv).
+
+The router only chooses. Run the chosen configuration with its scaffold and test the patch yourself; the scaffolds and model weights are not included. The paper evaluates each trained model on repositories it did not see. The averaged model was not evaluated on bugs outside the benchmark.
