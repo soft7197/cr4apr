@@ -43,8 +43,11 @@ python tools/check_hashes.py     # checks that no file has changed
   author    = {Abdinabiev, Aslan Safarovich and Lee, Byungjeong},
   title     = {Predictive Configuration Routing for Cost-Efficient {LLM}-Based Program Repair},
   booktitle = {Proceedings of the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)},
-  address   = {Gwangju, South Korea},
+  address   = {Gwangju, Republic of Korea},
   publisher = {ACM},
   year      = {2027},
+  doi       = {10.1145/3863959.3873540},
 }
 ```
+
+Paper: https://doi.org/10.1145/3863959.3873540 (the link becomes active when the proceedings are published).
