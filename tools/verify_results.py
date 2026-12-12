@@ -288,6 +288,37 @@ def main():
               "full": int(agentless[plot["actions_A"][plot["actions_A"] >= 0]].sum())}
     assert counts == comparison["agentless_choices_at_263"] == {"logistic": 236, "full": 208}
 
+    # Executions 2 and 3: the training version (data/repeats.npz) and the complete version (Table 11).
+    repeats = archive("data/repeats.npz")
+    rep_known = repeats["known"] & repeats["present"]
+    assert int(repeats["present"].sum()) == 33258 and int(rep_known.sum()) == 28818
+    assert int(((repeats["Y"] > 0.5) != run_y[1:])[rep_known].sum()) == 312
+
+    # Section 6.2: the highlighted decline point has the most repairs, at the lowest cost,
+    # among settings declining at least 10% of bugs.
+    curve = archive("results/decline_curve.npz")
+    declines = 733 - curve["attempted"]
+    allowed = declines >= np.ceil(0.10 * 733)
+    most = curve["retained_repairs"][allowed].max()
+    cheapest_most = curve["recorded_costs"][allowed & (curve["retained_repairs"] == most)].min()
+    assert most == paper["decline"]["point"]["resolved"] == 256
+    close(cheapest_most, paper["decline"]["point"]["pflops"], "cheapest 256-repair decline setting")
+    assert int(declines[np.isclose(curve["recorded_costs"], cheapest_most) & allowed][0]) == 90
+
+    # Section 6.3: in Table 8, logistic regression costs less only at 263 repairs.
+    for count, logistic_cheaper in (("100", False), ("200", False), ("263", True)):
+        assert (logit[int(count)] < full[int(count)]) == logistic_cheaper, count
+
+    # Section 6.4: with configuration mean costs the most repairs is 269 at 5.365 (per-bug: 270 at 5.166),
+    # and savings over the three executions range from 7.19% to 17.93%.
+    component = {row["name"]: row for row in table("results/component_savings.csv")}
+    assert int(component["Configuration mean costs"]["max_repairs"]) == 269
+    assert int(component["Full MIRT + MLP"]["max_repairs"]) == 270
+    assert round(float(component["Configuration mean costs"]["max_cost"]), 3) == 5.365
+    assert round(float(component["Full MIRT + MLP"]["max_cost"]), 3) == 5.166
+    savings = [s for item in three["policies"].values() for s in item["saving_percent"]]
+    assert (round(min(savings), 2), round(max(savings), 2)) == (7.19, 17.93)
+
     print("Matrix: 733 bugs, 27 configurations; 19,336 known, 452 unknown, 3 absent")
     print(f"Policy A: 263 repairs, {paper['policies']['A']['pflops']:.6f} PFLOPs/bug; "
           f"Policy B: 270, {paper['policies']['B']['pflops']:.6f}")
@@ -297,6 +328,8 @@ def main():
           f"repairs kept {min(kept):.1f}-{max(kept):.1f}%")
     print("Qwen restriction: 32 bugs repaired only without Qwen; Policy A: 23 non-Qwen choices, 6 vs. 10 repairs")
     print("Logistic regression at 263 repairs: 4.447 vs. 4.728 PFLOPs/bug, 236 vs. 208 Agentless choices; maximum 266 vs. 270 repairs")
+    print("Executions 2 and 3: training version 33,258 cells run, 28,818 verified; 312 outcomes differ from the complete version")
+    print("Decline point: 256 repairs, cheapest of the settings declining at least 10% (90 declines); mean-cost estimates: at most 269 repairs at 5.365; three-execution savings 7.19-17.93%")
     print("All checks passed.")
 
 

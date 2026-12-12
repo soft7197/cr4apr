@@ -7,12 +7,14 @@ All files use the same order of the 733 bugs and the 27 configurations; in the `
 | File | Content |
 |---|---|
 | [data/solve_matrix.csv](data/solve_matrix.csv) | One row per bug and configuration (19,791 rows). `outcome`: 1 if a patch within the budget passed the benchmark tests, 0 if not, blank if no conclusive verdict. `status`: `known`, `unknown` (no conclusive verdict) or `absent` (no run). Also `cost_pflops`, `candidate_count`, `passing_patch_sha256`. |
-| [data/executions_2_3.csv](data/executions_2_3.csv) | Second and third runs of every bug and configuration (39,582 rows): `execution`, `outcome`, `cost_pflops`. |
-| [data/repeats.npz](data/repeats.npz) | Repeated outcomes used as extra training labels: `Y`, `C`, `known`, `present` (2 × 733 × 27). |
+| [data/executions_2_3.csv](data/executions_2_3.csv) | Second and third runs of every bug and configuration (39,582 rows), complete and verified; used for Table 11: `execution`, `outcome`, `cost_pflops`. |
+| [data/repeats.npz](data/repeats.npz) | Executions 2 and 3 as available when the predictors were trained (2 × 733 × 27): `Y`, `C`, `known`, `present`. With execution 1 they give the training labels: the fraction of verified executions (up to three) that succeed. |
 | [data/agentic_caps.csv](data/agentic_caps.csv) | Cost caps that define the L1–L3 budgets of AutoCodeRover and SWE-agent. |
 | [data/active_parameters.csv](data/active_parameters.csv) | Active parameters of the three repair models and the embedding model. |
 
 The first execution has 19,336 known, 452 unknown and 3 absent cells. In executions 2 and 3, every cell has an outcome: a crash or a test run that never finishes counts as not fixed. In execution 1, the costs of 34 Agentless L2/L3 cells were corrected (original values: `C_before_cost_correction` in `results/plot_inputs.npz`); executions 2 and 3 keep the recorded costs.
+
+Executions 2 and 3 exist in two versions. `data/repeats.npz` is the version the predictors were trained on: 33,258 of the 39,582 cells had been run and 28,818 had a verdict. `data/executions_2_3.csv` is the later, complete version: every cell run and verified, with stale AutoCodeRover patches dropped. On the 28,818 cells with a verdict in both, 312 outcomes differ. Training is reproduced from `data/repeats.npz`, Table 11 from `data/executions_2_3.csv`.
 
 ## Bug features
 
